@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Armaduras Isostáticas (Nudos y Secciones) - Universidad Tecnológica Indoamérica</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <style>
+        :root {
+            --uti-purple: #4B1C71;
+            --uti-purple-dark: #2B0D44;
+            --uti-purple-mid: #652A96;
+            --uti-purple-light: #F5EFFB;
+            --uti-purple-soft: #EDE2F7;
+            --uti-purple-border: #D6BFEB;
+            --uti-orange: #F37021;
+            --uti-orange-dark: #C8540E;
+            --uti-orange-light: #FFF3EB;
+            --uti-white: #FFFFFF;
+            --bg-page: #EFE7F7;
+            --text-dark: #200A33;
+            --text-muted: #5C4970;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top right, #F8F3FC 0%, var(--bg-page) 100%);
+            margin: 0;
+            padding: 16px;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            background: var(--uti-white);
+            border-radius: 18px;
+            box-shadow: 0 22px 55px rgba(43, 13, 68, 0.18);
+            overflow: hidden;
+            border: 1px solid var(--uti-purple-border);
+        }
+
+        .header-uti {
+            background: linear-gradient(125deg, var(--uti-purple-dark) 0%, var(--uti-purple) 55%, var(--uti-purple-mid) 100%);
+            color: var(--uti-white);
+            padding: 20px 32px;
+            border-bottom: 5px solid var(--uti-orange);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-brand { display: flex; align-items: center; gap: 18px; }
+
+        .logo-2d-box {
+            width: 78px;
+            height: 78px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #FFFFFF 0%, #F7F2FC 100%);
+            border: 2.5px solid var(--uti-orange);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.30);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            flex-shrink: 0;
+        }
+
+        .logo-2d-box svg { width: 100%; height: 100%; display: block; }
+
+        .header-main h4 {
+            margin: 0 0 4px 0;
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--uti-orange);
+            font-weight: 800;
+        }
+
+        .header-main h1 { margin: 0 0 4px 0; font-size: 23px; font-weight: 800; color: var(--uti-white); }
+        .header-main p { margin: 0; font-size: 13px; color: var(--uti-purple-soft); }
+
+        .header-credit {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--uti-purple-soft);
+            text-align: right;
+            line-height: 1.45;
+        }
+
+        .header-credit strong { color: var(--uti-white); font-size: 13.5px; }
+
+        .app-grid { display: grid; grid-template-columns: 420px 1fr; }
+        @media (max-width: 1100px) { .app-grid { grid-template-columns: 1fr; } }
+
+        .sidebar {
+            background: linear-gradient(180deg, var(--uti-purple-light) 0%, #EFE5FA 100%);
+            border-right: 1px solid var(--uti-purple-border);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 1860px;
+            overflow-y: auto;
+        }
+
+        .card-box {
+            background: var(--uti-white);
+            border: 1px solid var(--uti-purple-border);
+            border-radius: 12px;
+            padding: 13px 14px;
+            box-shadow: 0 3px 10px rgba(75, 28, 113, 0.05);
+        }
+
+        .card-header {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--uti-purple);
+            border-bottom: 2px solid var(--uti-purple-light);
+            padding-bottom: 7px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sign-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--uti-purple-light);
+            border-radius: 6px;
+            padding: 5px 8px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+
+        label { font-size: 11px; font-weight: 700; color: var(--text-dark); display: block; margin-bottom: 3px; }
+
+        input, select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #BC9FDA;
+            border-radius: 7px;
+            font-size: 12.8px;
+            background: var(--uti-white);
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--uti-purple);
+            box-shadow: 0 0 0 2.5px rgba(75, 28, 113, 0.16);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 7px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-add { background: var(--uti-purple); color: #fff; padding: 5px 10px; font-size: 11.5px; }
+        .btn-add:hover { background: var(--uti-purple-dark); }
+        .btn-orange { background: var(--uti-orange); color: #fff; padding: 5px 10px; font-size: 11.5px; }
+        .btn-orange:hover { background: var(--uti-orange-dark); }
+        .btn-del { background: #DC2626; color: #fff; padding: 4px 8px; font-size: 11px; }
+        .btn-del:hover { background: #991B1B; }
+
+        .btn-calc {
+            background: linear-gradient(135deg, var(--uti-orange) 0%, var(--uti-orange-dark) 100%);
+            color: #fff;
+            width: 100%;
+            padding: 13px;
+            font-size: 14.5px;
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(243, 112, 33, 0.32);
+        }
+        .btn-calc:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+        .item-row {
+            background: var(--uti-purple-light);
+            border: 1px solid var(--uti-purple-border);
+            border-left: 4px solid var(--uti-purple);
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 7px;
+        }
+        .item-row.orange-accent { border-left-color: var(--uti-orange); background: var(--uti-orange-light); }
+
+        .empty-msg {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 8px;
+            background: var(--uti-purple-light);
+            border-radius: 7px;
+            border: 1px dashed #BC9FDA;
+        }
+
+        .main-content { padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+
+        .notice-err {
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #FEF2F2;
+            border: 1px solid #FCA5A5;
+            color: #991B1B;
+            display: inline-block;
+        }
+
+        .dual-viewers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 920px) { .dual-viewers { grid-template-columns: 1fr; } }
+
+        .viewer-card {
+            border: 1px solid var(--uti-purple-border);
+            border-radius: 13px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(75, 28, 113, 0.07);
+        }
+
+        .viewer-top {
+            background: linear-gradient(90deg, var(--uti-purple-dark), var(--uti-purple));
+            color: #fff;
+            padding: 9px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .legend-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 12px;
+            background: #FAF6FE;
+            border-bottom: 1px solid var(--uti-purple-border);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-dark);
+            flex-wrap: wrap;
+        }
+
+        .mode-2d-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--uti-purple-light);
+            border-bottom: 1px solid var(--uti-purple-border);
+            font-size: 11.5px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: #fff;
+            color: var(--uti-purple-dark);
+            border: 1px solid var(--uti-purple-border);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .mode-btn.active {
+            background: var(--uti-orange);
+            color: #fff;
+            border-color: var(--uti-orange-dark);
+        }
+
+        .viewer-top small {
+            background: rgba(243, 112, 33, 0.28);
+            border: 1px solid rgba(243, 112, 33, 0.45);
+            color: #FFF3EB;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 10.5px;
+        }
+
+        #canvas2D { width: 100%; height: 320px; display: block; background: #fff; cursor: crosshair; }
+        #container3D {
+            width: 100%;
+            height: 357px;
+            position: relative;
+            background: radial-gradient(circle at center, #FFFFFF 0%, #EAE0F5 100%);
+            cursor: grab;
+        }
+
+        .cam-bar { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px; z-index: 10; }
+        .cam-btn {
+            background: var(--uti-purple-dark);
+            color: #fff;
+            border: 1px solid var(--uti-orange);
+            border-radius: 6px;
+            padding: 4px 9px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .cam-btn:hover { background: var(--uti-orange); }
+
+        .sec-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--uti-purple);
+            border-bottom: 2px solid var(--uti-purple-border);
+            padding-bottom: 7px;
+            margin: 18px 0 12px 0;
+        }
+        .sec-title:first-child { margin-top: 0; }
+
+        .tabs-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .tab-btn {
+            background: var(--uti-purple-light);
+            color: var(--uti-purple);
+            border: 1px solid var(--uti-purple-border);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .tab-btn.active { background: var(--uti-purple); color: #fff; border-color: var(--uti-purple); }
+
+        .sub-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: var(--uti-purple-light);
+            border: 1px solid var(--uti-purple-border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .data-table { width: 100%; border-collapse: collapse; font-size: 13px; border-radius: 10px; overflow: hidden; }
+        .data-table th, .data-table td { border: 1px solid var(--uti-purple-border); padding: 8px 10px; text-align: center; }
+        .data-table th { background: linear-gradient(90deg, var(--uti-purple-dark), var(--uti-purple)); color: #fff; }
+        .data-table tr:nth-child(even) { background: var(--uti-purple-light); }
+
+        .badge-t { background: #DBEAFE; color: #1E40AF; padding: 2px 8px; border-radius: 5px; font-weight: 800; font-size: 11.5px; }
+        .badge-c { background: #FFEDD5; color: #9A3412; padding: 2px 8px; border-radius: 5px; font-weight: 800; font-size: 11.5px; }
+        .badge-z { background: #F1F5F9; color: #475569; padding: 2px 8px; border-radius: 5px; font-weight: 800; font-size: 11.5px; }
+
+        .step-card {
+            background: var(--uti-purple-light);
+            border: 1px solid var(--uti-purple-border);
+            border-left: 5px solid var(--uti-purple);
+            border-radius: 10px;
+            padding: 13px 16px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.58;
+        }
+        .step-card.orange { border-left-color: var(--uti-orange); background: var(--uti-orange-light); }
+
+        .eq-box {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: #FFFFFF;
+            border: 1px solid var(--uti-purple-border);
+            border-radius: 7px;
+            padding: 9px 11px;
+            margin-top: 7px;
+            font-size: 12.2px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 14px; }
+
+        .dcl-canvas {
+            width: 100%;
+            height: 185px;
+            display: block;
+            background: #FFFFFF;
+            border: 1px solid var(--uti-purple-border);
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .sec-canvas {
+            width: 100%;
+            height: 240px;
+            display: block;
+            background: #FFFFFF;
+            border: 1px solid var(--uti-purple-border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .footer-bar {
+            background: var(--uti-purple-dark);
+            color: var(--uti-purple-soft);
+            text-align: center;
+            padding: 14px;
+            font-size: 12.5px;
+            border-top: 4px solid var(--uti-orange);
+        }
+        .footer-bar strong { color: var(--uti-orange); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header-uti">
+        <div class="header-brand">
+            <div class="logo-2d-box" title="Universidad Tecnológica Indoamérica">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="utiGradPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#5D248C"/>
+                            <stop offset="100%" stop-color="#371257"/>
+                        </linearGradient>
+                        <linearGradient id="utiGradOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FF8538"/>
+                            <stop offset="100%" stop-color="#E56112"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M16 14 H67 C51 22 49 36 49 78 V105 H42 C24 97 16 82 16 62 Z" fill="url(#utiGradPurple)"/>
+                    <path d="M56 38 C56 22 67 14 87 14 H104 V38 Z" fill="url(#utiGradOrange)"/>
+                    <path d="M56 44 H104 V62 C104 82 91 97 56 105 Z" fill="url(#utiGradPurple)"/>
+                </svg>
+            </div>
+            <div class="header-main">
+                <h4>Universidad Tecnológica Indoamérica</h4>
+                <h1>Analizador de Armaduras Isostáticas — Nudos y Secciones</h1>
+                <p>Facultad de Ingenierías — Ingeniería Civil | Análisis y Desglose Estático</p>
+            </div>
+        </div>
+        <div class="header-credit">
+            <span>Desarrollado por</span><br>
+            <strong>Michael Aucatoma</strong>
+        </div>
+    </header>
+
+    <div class="app-grid">
+        <aside class="sidebar">
+            <div class="card-box">
+                <div class="card-header"><span>📚 Ejercicios (Selección Opcional)</span></div>
+                <select id="selectEjemplo" onchange="cargarEjemplo()">
+                    <option value="" selected>-- Selecciona un ejercicio --</option>
+                    <option value="pratt">1. Armadura Pratt (6 Nudos — Cargas Verticales)</option>
+                    <option value="warren_inclinada">2. Armadura Warren (Con Cargas Inclinadas Fx y Fy)</option>
+                    <option value="cantilever_pared">3. Voladizo Triángulo 3-4-5 con Rodillo Vertical</option>
+                    <option value="fink_techo">4. Armadura Tipo Fink (Ideal para Método de Secciones)</option>
+                    <option value="cero_fuerza">5. Armadura con Barras de Fuerza Cero Explícitas</option>
+                </select>
+                <div style="margin-top:8px;" class="row-2">
+                    <div>
+                        <label>Unidad Fuerza:</label>
+                        <select id="uFuerza" onchange="actualizarTodo()">
+                            <option value="kN" selected>kN</option>
+                            <option value="N">N</option>
+                            <option value="lb">lb</option>
+                            <option value="kip">kip</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Unidad Longitud:</label>
+                        <select id="uLong" onchange="actualizarTodo()">
+                            <option value="m" selected>m</option>
+                            <option value="ft">ft</option>
+                            <option value="cm">cm</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="card-header">
+                    <span>📍 1. Coordenadas de Nodos (x, y)</span>
+                    <button type="button" class="btn btn-add" onclick="agregarNodo('', 0, 0, true)">+ Nodo</button>
+                </div>
+                <div id="listaNodos"></div>
+            </div>
+
+            <div class="card-box">
+                <div class="card-header">
+                    <span>🏗️ 2. Apoyos Estructurales</span>
+                    <button type="button" class="btn btn-orange" onclick="agregarApoyo('', 'fijo', 0, true)">+ Apoyo</button>
+                </div>
+                <div id="listaApoyos"></div>
+            </div>
+
+            <div class="card-box">
+                <div class="card-header">
+                    <span>📏 3. Conectividad de Barras</span>
+                    <button type="button" class="btn btn-add" onclick="agregarBarra('', '', '', true)">+ Barra</button>
+                </div>
+                <div id="listaBarras"></div>
+            </div>
+
+            <div class="card-box">
+                <div class="card-header">
+                    <span>⚡ 4. Cargas Externas en Nodos (Fx, Fy)</span>
+                    <button type="button" class="btn btn-orange" onclick="agregarCarga('', 0, -800, true)">+ Carga</button>
+                </div>
+                <div class="sign-hint">
+                    <b>Signos:</b> <b>Fx &gt; 0</b> derecha, <b>Fx &lt; 0</b> izquierda; <b>Fy &gt; 0</b> arriba, <b>Fy &lt; 0</b> abajo (ej. <code>-800</code> = 800 hacia abajo).
+                </div>
+                <div id="listaCargas"></div>
+            </div>
+
+            <div class="card-box">
+                <div class="card-header">
+                    <span>✂️ 5. Corte para Método de Secciones</span>
+                    <button type="button" class="btn btn-del" onclick="limpiarCorte()">Limpiar 3</button>
+                </div>
+                <label>Elige 3 barras aquí o haz clic "tac, tac, tac" en la gráfica 2D:</label>
+                <div class="row-3" style="margin-top:5px;">
+                    <select id="secB1" onchange="actualizarTodo()"></select>
+                    <select id="secB2" onchange="actualizarTodo()"></select>
+                    <select id="secB3" onchange="actualizarTodo()"></select>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-calc" onclick="actualizarTodo()">🔄 Calcular y Desglosar Armadura</button>
+        </aside>
+
+        <main class="main-content">
+            <div id="avisoEstado" class="notice-err" style="display:none;"></div>
+
+            <div class="dual-viewers">
+                <div class="viewer-card">
+                    <div class="viewer-top">
+                        <span>📐 Diagrama Interactivo 2D</span>
+                        <small>Azul: Tracción • Naranja: Compresión</small>
+                    </div>
+                    <div class="mode-2d-bar">
+                        <div>
+                            <button type="button" id="btnModoConectar" class="mode-btn active" onclick="setModo2D('conectar')">🔗 Conectar Barras (2 Nodos)</button>
+                            <button type="button" id="btnModoCorte" class="mode-btn" onclick="setModo2D('corte')">✂️ Marcar Corte (3 Barras)</button>
+                        </div>
+                        <span id="estado2D" style="color:var(--uti-purple-dark); font-weight:700;">Clic en Nodo 1 y luego Nodo 2</span>
+                    </div>
+                    <div class="legend-bar">
+                        <span>▲ Morado = Apoyo Fijo (Rx, Ry)</span>
+                        <span>▲🟠 Naranja c/ Ruedas = Rodillo Móvil</span>
+                        <span>⬇/⬆ Rojo = Carga Externa</span>
+                    </div>
+                    <canvas id="canvas2D"></canvas>
+                </div>
+
+                <div class="viewer-card">
+                    <div class="viewer-top">
+                        <span>🧊 Modelo Estructural 3D Interactivo</span>
+                        <small>Clic izquierdo: Rotar 360° • Rueda: Zoom</small>
+                    </div>
+                    <div class="legend-bar">
+                        <span>🟪 Bloque Piramidal Morado = Apoyo Fijo</span>
+                        <span>🟧 Prisma Naranja + Cilindros = Rodillo</span>
+                    </div>
+                    <div id="container3D">
+                        <div class="cam-bar">
+                            <button type="button" class="cam-btn" onclick="resetCamara3D()">🎯 Vista</button>
+                            <button type="button" class="cam-btn" onclick="vistaFrontal3D()">👁️ Frontal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section>
+                <div class="tabs-bar">
+                    <button type="button" class="tab-btn active" onclick="cambiarTab('tabResumen', this)">📊 Reacciones y Barras</button>
+                    <button type="button" class="tab-btn" onclick="cambiarTab('tabNudos', this)">🔩 Método de Nudos (DCL + Paso a Paso)</button>
+                    <button type="button" class="tab-btn" onclick="cambiarTab('tabSecciones', this)">✂️ Método de Secciones (Gráfica + Corte)</button>
+                </div>
+
+                <div id="tabResumen">
+                    <h3 class="sec-title">📋 Reacciones en Apoyos y Equilibrio Global</h3>
+                    <div id="desgloseGlobal" style="margin-bottom:12px;"></div>
+                    <div id="tablaReacciones" style="margin-bottom:18px;"></div>
+
+                    <h3 class="sec-title">📏 Fuerzas Axiales en Barras (Tracción / Compresión / Fuerza Cero)</h3>
+                    <div id="tablaBarras"></div>
+                </div>
+
+                <div id="tabNudos" style="display:none;">
+                    <h3 class="sec-title">🔩 Equilibrio Nodal Detallado con DCL (∑Fy = 0 ↑+, ∑Fx = 0 →+)</h3>
+                    <div class="sub-toolbar">
+                        <div>
+                            <label style="display:inline; margin-right:6px;">Inspeccionar Nudo:</label>
+                            <select id="filtroNudo" style="width:auto; min-width:190px;" onchange="actualizarTodo()">
+                                <option value="TODOS">Todos los Nudos (Vista Completa)</option>
+                            </select>
+                        </div>
+                        <span style="color:var(--text-muted); font-size:12px;">DCL con sentidos reales (Tracción sale del nudo, Compresión entra al nudo).</span>
+                    </div>
+                    <div id="contenedorNudos" class="node-grid"></div>
+                </div>
+
+                <div id="tabSecciones" style="display:none;">
+                    <h3 class="sec-title">✂️ Análisis por Método de Secciones (Lado Izquierdo / Derecho)</h3>
+                    <div class="sub-toolbar">
+                        <div>
+                            <label style="display:inline; margin-right:6px;">Lado de análisis tras el corte:</label>
+                            <select id="ladoSeccion" style="width:auto; min-width:210px;" onchange="actualizarTodo()">
+                                <option value="izq" selected>Lado Izquierdo / Subestructura 1</option>
+                                <option value="der">Lado Derecho / Subestructura 2</option>
+                            </select>
+                        </div>
+                        <span style="color:var(--text-muted); font-size:12px;">Selecciona el lado para visualizar su cuerpo libre y ecuaciones.</span>
+                    </div>
+                    <div id="contenedorSecciones"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer-bar">
+        <strong>Universidad Tecnológica Indoamérica</strong> — Facultad de Ingenierías | Cátedra de Estática y Resistencia de Materiales • Desarrollado por <strong>Michael Aucatoma</strong>
+    </footer>
+</div>
+
+<script>
+    const EJEMPLOS = {
+        pratt: {
+            uFuerza: 'kN', uLong: 'm',
+            nodos: [
+                { id: 'A', x: 0, y: 0 }, { id: 'B', x: 3, y: 0 }, { id: 'C', x: 6, y: 0 },
+                { id: 'D', x: 9, y: 0 }, { id: 'E', x: 3, y: 3 }, { id: 'F', x: 6, y: 3 }
+            ],
+            apoyos: [{ nodo: 'A', tipo: 'fijo', ang: 0 }, { nodo: 'D', tipo: 'rodillo_y', ang: 0 }],
+            barras: [
+                { id: 'B1', n1: 'A', n2: 'B' }, { id: 'B2', n1: 'B', n2: 'C' }, { id: 'B3', n1: 'C', n2: 'D' },
+                { id: 'B4', n1: 'A', n2: 'E' }, { id: 'B5', n1: 'E', n2: 'F' }, { id: 'B6', n1: 'F', n2: 'D' },
+                { id: 'B7', n1: 'E', n2: 'B' }, { id: 'B8', n1: 'F', n2: 'C' }, { id: 'B9', n1: 'E', n2: 'C' }
+            ],
+            cargas: [{ nodo: 'E', fx: 0, fy: -12 }, { nodo: 'F', fx: 0, fy: -18 }],
+            corte: ['B5', 'B9', 'B2']
+        },
+        warren_inclinada: {
+            uFuerza: 'kN', uLong: 'm',
+            nodos: [
+                { id: 'A', x: 0, y: 0 }, { id: 'B', x: 4, y: 0 }, { id: 'C', x: 8, y: 0 },
+                { id: 'D', x: 2, y: 3.4641 }, { id: 'E', x: 6, y: 3.4641 }
+            ],
+            apoyos: [{ nodo: 'A', tipo: 'fijo', ang: 0 }, { nodo: 'C', tipo: 'rodillo_y', ang: 0 }],
+            barras: [
+                { id: 'B1', n1: 'A', n2: 'B' }, { id: 'B2', n1: 'B', n2: 'C' }, { id: 'B3', n1: 'A', n2: 'D' },
+                { id: 'B4', n1: 'D', n2: 'B' }, { id: 'B5', n1: 'D', n2: 'E' }, { id: 'B6', n1: 'B', n2: 'E' },
+                { id: 'B7', n1: 'E', n2: 'C' }
+            ],
+            cargas: [{ nodo: 'D', fx: 6, fy: -10 }, { nodo: 'E', fx: 0, fy: -15 }],
+            corte: ['B5', 'B4', 'B1']
+        },
+        cantilever_pared: {
+            uFuerza: 'kN', uLong: 'm',
+            nodos: [
+                { id: 'A', x: 0, y: 0 }, { id: 'B', x: 2, y: 0 }, { id: 'C', x: 4, y: 1.5 },
+                { id: 'D', x: 2, y: 1.5 }, { id: 'E', x: 0, y: 1.5 }
+            ],
+            apoyos: [{ nodo: 'E', tipo: 'fijo', ang: 0 }, { nodo: 'A', tipo: 'rodillo_x', ang: 0 }],
+            barras: [
+                { id: 'B1', n1: 'E', n2: 'D' }, { id: 'B2', n1: 'D', n2: 'C' }, { id: 'B3', n1: 'C', n2: 'B' },
+                { id: 'B4', n1: 'B', n2: 'A' }, { id: 'B5', n1: 'A', n2: 'E' }, { id: 'B6', n1: 'E', n2: 'B' },
+                { id: 'B7', n1: 'D', n2: 'B' }
+            ],
+            cargas: [{ nodo: 'D', fx: 0, fy: -3 }],
+            corte: ['B1', 'B6', 'B4']
+        },
+        fink_techo: {
+            uFuerza: 'kN', uLong: 'm',
+            nodos: [
+                { id: 'A', x: 0, y: 0 }, { id: 'B', x: 4, y: 0 }, { id: 'C', x: 8, y: 0 }, { id: 'D', x: 12, y: 0 },
+                { id: 'E', x: 3, y: 2.25 }, { id: 'F', x: 6, y: 4.5 }, { id: 'G', x: 9, y: 2.25 }
+            ],
+            apoyos: [{ nodo: 'A', tipo: 'fijo', ang: 0 }, { nodo: 'D', tipo: 'rodillo_y', ang: 0 }],
+            barras: [
+                { id: 'B1', n1: 'A', n2: 'B' }, { id: 'B2', n1: 'B', n2: 'C' }, { id: 'B3', n1: 'C', n2: 'D' },
+                { id: 'B4', n1: 'A', n2: 'E' }, { id: 'B5', n1: 'E', n2: 'F' }, { id: 'B6', n1: 'F', n2: 'G' },
+                { id: 'B7', n1: 'G', n2: 'D' }, { id: 'B8', n1: 'E', n2: 'B' }, { id: 'B9', n1: 'F', n2: 'B' },
+                { id: 'B10', n1: 'F', n2: 'C' }, { id: 'B11', n1: 'G', n2: 'C' }
+            ],
+            cargas: [{ nodo: 'E', fx: 0, fy: -6 }, { nodo: 'F', fx: 0, fy: -12 }, { nodo: 'G', fx: 0, fy: -6 }],
+            corte: ['B5', 'B9', 'B2']
+        },
+        cero_fuerza: {
+            uFuerza: 'kN', uLong: 'm',
+            nodos: [
+                { id: 'A', x: 0, y: 0 }, { id: 'B', x: 3, y: 0 }, { id: 'C', x: 6, y: 0 },
+                { id: 'D', x: 3, y: 3 }, { id: 'E', x: 6, y: 3 }
+            ],
+            apoyos: [{ nodo: 'A', tipo: 'fijo', ang: 0 }, { nodo: 'C', tipo: 'rodillo_y', ang: 0 }],
+            barras: [
+                { id: 'B1', n1: 'A', n2: 'B' }, { id: 'B2', n1: 'B', n2: 'C' }, { id: 'B3', n1: 'A', n2: 'D' },
+                { id: 'B4', n1: 'D', n2: 'B' }, { id: 'B5', n1: 'D', n2: 'C' }, { id: 'B6', n1: 'D', n2: 'E' },
+                { id: 'B7', n1: 'E', n2: 'C' }
+            ],
+            cargas: [{ nodo: 'D', fx: 0, fy: -20 }],
+            corte: ['B3', 'B4', 'B1']
+        }
+    };
+
+    let modo2D = 'conectar';
+    let nodoSeleccionado2D = null;
+    let cursorCorte = 0;
+    let ultimoMapa2D = null;
+    let ultimoModelo = null;
+    let ultimoResultado = null;
+
+    let scene, camera, renderer, controls, trussGroup;
+    let is3DReady = false;
+
+    function fmtDir(val, posTxt, negTxt) {
+        if (Math.abs(val) < 1e-8) return '0';
+        return val > 0 ? `${Math.abs(val).toFixed(2)} (${posTxt})` : `${Math.abs(val).toFixed(2)} (${negTxt})`;
+    }
+
+    function setModo2D(nuevoModo) {
+        modo2D = nuevoModo;
+        nodoSeleccionado2D = null;
+        cursorCorte = 0;
+        document.getElementById('btnModoConectar').classList.toggle('active', modo2D === 'conectar');
+        document.getElementById('btnModoCorte').classList.toggle('active', modo2D === 'corte');
+        document.getElementById('estado2D').textContent = (modo2D === 'conectar')
+            ? 'Clic en Nodo 1 y luego Nodo 2'
+            : 'Clic en 3 barras (1ª → 2ª → 3ª)';
+        actualizarTodo();
+    }
+
+    function limpiarCorte() {
+        cursorCorte = 0;
+        ['secB1', 'secB2', 'secB3'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('estado2D').textContent = 'Corte limpio — Elige 3 barras';
+        actualizarTodo();
+    }
+
+    function cambiarTab(id, btn) {
+        ['tabResumen', 'tabNudos', 'tabSecciones'].forEach(t => {
+            document.getElementById(t).style.display = (t === id) ? 'block' : 'none';
+        });
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (ultimoModelo && ultimoResultado && ultimoResultado.valido) {
+            if (id === 'tabNudos') dibujarTodosDCL(ultimoModelo, ultimoResultado);
+            if (id === 'tabSecciones' && ultimoResultado.seccion.valido) dibujarGraficaSeccion(ultimoModelo, ultimoResultado.seccion);
+        }
+    }
+
+    function actualizarMensajesVacios() {
+        const sets = [
+            { id: 'listaNodos', cls: '.item-row', txt: 'Sin nodos. Añade nodos o selecciona un ejercicio.' },
+            { id: 'listaApoyos', cls: '.item-row', txt: 'Sin apoyos. Añade apoyos o selecciona un ejercicio.' },
+            { id: 'listaBarras', cls: '.item-row', txt: 'Sin barras. Usa "+ Barra" o haz clic entre 2 nodos en el 2D.' },
+            { id: 'listaCargas', cls: '.item-row', txt: 'Sin cargas externas. Añade cargas o selecciona un ejercicio.' }
+        ];
+        sets.forEach(s => {
+            const cont = document.getElementById(s.id);
+            const hay = cont.querySelectorAll(s.cls).length > 0;
+            const msg = cont.querySelector('.empty-msg');
+            if (!hay && !msg) {
+                const d = document.createElement('div');
+                d.className = 'empty-msg';
+                d.textContent = s.txt;
+                cont.appendChild(d);
+            } else if (hay && msg) {
+                msg.remove();
+            }
+        });
+    }
+
+    function agregarNodo(id = '', x = 0, y = 0, refrescar = false) {
+        const cont = document.getElementById('listaNodos');
+        const nombre = id || String.fromCharCode(65 + cont.querySelectorAll('.item-row').length);
+        const div = document.createElement('div');
+        div.className = 'item-row';
+        div.innerHTML = `
+            <div class="row-3">
+                <div><label>ID</label><input type="text" class="n-id" value="${nombre}" onchange="actualizarSelectores(null, true)"></div>
+                <div><label>X</label><input type="number" step="0.1" class="n-x" value="${x}" onchange="actualizarTodo()"></div>
+                <div><label>Y</label><input type="number" step="0.1" class="n-y" value="${y}" onchange="actualizarTodo()"></div>
+            </div>
+            <div style="text-align:right; margin-top:4px;">
+                <button type="button" class="btn btn-del" onclick="this.closest('.item-row').remove(); actualizarSelectores(null, true);">✕</button>
+            </div>
+        `;
+        cont.appendChild(div);
+        actualizarMensajesVacios();
+        if (refrescar) actualizarSelectores(null, true);
+    }
+
+    function agregarApoyo(nodo = '', tipo = 'fijo', ang = 0, refrescar = false) {
+        const cont = document.getElementById('listaApoyos');
+        const div = document.createElement('div');
+        div.className = 'item-row orange-accent';
+        div.innerHTML = `
+            <div class="row-3">
+                <div><label>Nodo</label><select class="a-nodo sel-nodo" data-val="${nodo}" onchange="this.dataset.val=this.value; actualizarTodo();"></select></div>
+                <div>
+                    <label>Tipo</label>
+                    <select class="a-tipo" onchange="actualizarTodo()">
+                        <option value="fijo" ${tipo === 'fijo' ? 'selected' : ''}>Fijo (Rx, Ry)</option>
+                        <option value="rodillo_y" ${tipo === 'rodillo_y' ? 'selected' : ''}>Rodillo Horiz. (Ry)</option>
+                        <option value="rodillo_x" ${tipo === 'rodillo_x' ? 'selected' : ''}>Rodillo Vert. (Rx)</option>
+                        <option value="rodillo_ang" ${tipo === 'rodillo_ang' ? 'selected' : ''}>Rodillo Inclinado</option>
+                    </select>
+                </div>
+                <div><label>Ángulo (°)</label><input type="number" step="1" class="a-ang" value="${ang}" onchange="actualizarTodo()"></div>
+            </div>
+            <div style="text-align:right; margin-top:4px;">
+                <button type="button" class="btn btn-del" onclick="this.closest('.item-row').remove(); actualizarMensajesVacios(); actualizarTodo();">✕</button>
+            </div>
+        `;
+        cont.appendChild(div);
+        actualizarMensajesVacios();
+        if (refrescar) actualizarSelectores(null, true);
+    }
+
+    function agregarBarra(id = '', n1 = '', n2 = '', refrescar = false) {
+        const cont = document.getElementById('listaBarras');
+        const bId = id || `B${cont.querySelectorAll('.item-row').length + 1}`;
+        const div = document.createElement('div');
+        div.className = 'item-row';
+        div.innerHTML = `
+            <div class="row-3">
+                <div><label>Barra</label><input type="text" class="b-id" value="${bId}" onchange="actualizarSelectores(null, true)"></div>
+                <div><label>Inicio</label><select class="b-n1 sel-nodo" data-val="${n1}" onchange="this.dataset.val=this.value; actualizarTodo();"></select></div>
+                <div><label>Fin</label><select class="b-n2 sel-nodo" data-val="${n2}" onchange="this.dataset.val=this.value; actualizarTodo();"></select></div>
+            </div>
+            <div style="text-align:right; margin-top:4px;">
+                <button type="button" class="btn btn-del" onclick="this.closest('.item-row').remove(); actualizarSelectores(null, true);">✕</button>
+            </div>
+        `;
+        cont.appendChild(div);
+        actualizarMensajesVacios();
+        if (refrescar) actualizarSelectores(null, true);
+    }
+
+    function agregarCarga(nodo = '', fx = 0, fy = -800, refrescar = false) {
+        const cont = document.getElementById('listaCargas');
+        const div = document.createElement('div');
+        div.className = 'item-row orange-accent';
+        div.innerHTML = `
+            <div class="row-3">
+                <div><label>Nodo</label><select class="c-nodo sel-nodo" data-val="${nodo}" onchange="this.dataset.val=this.value; actualizarTodo();"></select></div>
+                <div><label>Fx (+Der / -Izq)</label><input type="number" step="10" class="c-fx" value="${fx}" onchange="actualizarTodo()"></div>
+                <div><label>Fy (+Arr / -Aba)</label><input type="number" step="10" class="c-fy" value="${fy}" onchange="actualizarTodo()"></div>
+            </div>
+            <div style="text-align:right; margin-top:4px;">
+                <button type="button" class="btn btn-del" onclick="this.closest('.item-row').remove(); actualizarMensajesVacios(); actualizarTodo();">✕</button>
+            </div>
+        `;
+        cont.appendChild(div);
+        actualizarMensajesVacios();
+        if (refrescar) actualizarSelectores(null, true);
+    }
+
+    function actualizarSelectores(corteForzado = null, ejecutarCalc = false) {
+        const nodosIds = [...document.querySelectorAll('.n-id')].map(i => i.value.trim()).filter(Boolean);
+        document.querySelectorAll('.sel-nodo').forEach(sel => {
+            const deseado = sel.dataset.val || sel.value || nodosIds[0] || '';
+            const elegido = nodosIds.includes(deseado) ? deseado : (nodosIds[0] || '');
+            sel.innerHTML = nodosIds.length
+                ? nodosIds.map(id => `<option value="${id}" ${id === elegido ? 'selected' : ''}>${id}</option>`).join('')
+                : `<option value="">--</option>`;
+            sel.value = elegido;
+            sel.dataset.val = elegido;
+        });
+
+        const filtroN = document.getElementById('filtroNudo');
+        const prevFiltro = filtroN.value || 'TODOS';
+        filtroN.innerHTML = `<option value="TODOS">Todos los Nudos (Vista Completa)</option>` +
+            nodosIds.map(id => `<option value="${id}">Nudo ${id}</option>`).join('');
+        filtroN.value = (prevFiltro === 'TODOS' || nodosIds.includes(prevFiltro)) ? prevFiltro : 'TODOS';
+
+        const barrasIds = [...document.querySelectorAll('.b-id')].map(i => i.value.trim()).filter(Boolean);
+        ['secB1', 'secB2', 'secB3'].forEach((sid, idx) => {
+            const sel = document.getElementById(sid);
+            const deseado = corteForzado ? (corteForzado[idx] || '') : sel.value;
+            const elegido = barrasIds.includes(deseado) ? deseado : '';
+            sel.innerHTML = `<option value="">--</option>` + barrasIds.map(id => `<option value="${id}" ${id === elegido ? 'selected' : ''}>${id}</option>`).join('');
+            sel.value = elegido;
+        });
+
+        actualizarMensajesVacios();
+        if (ejecutarCalc) actualizarTodo();
+    }
+
+    function cargarEjemplo() {
+        const key = document.getElementById('selectEjemplo').value;
+        nodoSeleccionado2D = null;
+        cursorCorte = 0;
+
+        document.getElementById('listaNodos').innerHTML = '';
+        document.getElementById('listaApoyos').innerHTML = '';
+        document.getElementById('listaBarras').innerHTML = '';
+        document.getElementById('listaCargas').innerHTML = '';
+
+        if (!key || !EJEMPLOS[key]) {
+            actualizarSelectores(['', '', ''], true);
+            return;
+        }
+
+        const ej = EJEMPLOS[key];
+        document.getElementById('uFuerza').value = ej.uFuerza;
+        document.getElementById('uLong').value = ej.uLong;
+
+        ej.nodos.forEach(n => agregarNodo(n.id, n.x, n.y, false));
+        ej.apoyos.forEach(a => agregarApoyo(a.nodo, a.tipo, a.ang, false));
+        ej.barras.forEach(b => agregarBarra(b.id, b.n1, b.n2, false));
+        ej.cargas.forEach(c => agregarCarga(c.nodo, c.fx, c.fy, false));
+
+        actualizarSelectores(ej.corte, true);
+    }
+
+    function leerModelo() {
+        const uFuerza = document.getElementById('uFuerza').value;
+        const uLong = document.getElementById('uLong').value;
+
+        const nodos = [];
+        const mapNodos = {};
+        document.querySelectorAll('#listaNodos .item-row').forEach(row => {
+            const id = row.querySelector('.n-id').value.trim();
+            const x = parseFloat(row.querySelector('.n-x').value) || 0;
+            const y = parseFloat(row.querySelector('.n-y').value) || 0;
+            if (id && !mapNodos[id]) {
+                const obj = { id, x, y, fx: 0, fy: 0 };
+                nodos.push(obj);
+                mapNodos[id] = obj;
+            }
+        });
+
+        const cxArmadura = nodos.length ? nodos.reduce((s, n) => s + n.x, 0) / nodos.length : 0;
+        const cyArmadura = nodos.length ? nodos.reduce((s, n) => s + n.y, 0) / nodos.length : 0;
+
+        const apoyos = [];
+        document.querySelectorAll('#listaApoyos .item-row').forEach(row => {
+            const nodo = row.querySelector('.a-nodo').value;
+            const tipo = row.querySelector('.a-tipo').value;
+            const ang = parseFloat(row.querySelector('.a-ang').value) || 0;
+            if (mapNodos[nodo]) apoyos.push({ nodo, tipo, ang });
+        });
+
+        const barras = [];
+        document.querySelectorAll('#listaBarras .item-row').forEach(row => {
+            const id = row.querySelector('.b-id').value.trim();
+            const n1 = row.querySelector('.b-n1').value;
+            const n2 = row.querySelector('.b-n2').value;
+            if (id && mapNodos[n1] && mapNodos[n2] && n1 !== n2) {
+                const dx = mapNodos[n2].x - mapNodos[n1].x;
+                const dy = mapNodos[n2].y - mapNodos[n1].y;
+                const L = Math.hypot(dx, dy);
+                const angDeg = (Math.atan2(Math.abs(dy), Math.abs(dx)) * 180) / Math.PI;
+                if (L > 1e-9) barras.push({ id, n1, n2, dx, dy, L, cx: dx / L, cy: dy / L, angDeg });
+            }
+        });
+
+        document.querySelectorAll('#listaCargas .item-row').forEach(row => {
+            const nodo = row.querySelector('.c-nodo').value;
+            const fx = parseFloat(row.querySelector('.c-fx').value) || 0;
+            const fy = parseFloat(row.querySelector('.c-fy').value) || 0;
+            if (mapNodos[nodo]) {
+                mapNodos[nodo].fx += fx;
+                mapNodos[nodo].fy += fy;
+            }
+        });
+
+        const corteIds = [
+            document.getElementById('secB1').value,
+            document.getElementById('secB2').value,
+            document.getElementById('secB3').value
+        ];
+
+        const ladoSeccion = document.getElementById('ladoSeccion').value || 'izq';
+        const filtroNudo = document.getElementById('filtroNudo').value || 'TODOS';
+
+        return { uFuerza, uLong, nodos, mapNodos, apoyos, barras, corteIds, ladoSeccion, filtroNudo, centroide: { x: cxArmadura, y: cyArmadura } };
+    }
+
+    function resolverSistemaLineal(A, b) {
+        const n = b.length;
+        const M = A.map((row, i) => [...row, b[i]]);
+
+        for (let k = 0; k < n; k++) {
+            let maxRow = k;
+            let maxVal = Math.abs(M[k][k]);
+            for (let i = k + 1; i < n; i++) {
+                if (Math.abs(M[i][k]) > maxVal) {
+                    maxVal = Math.abs(M[i][k]);
+                    maxRow = i;
+                }
+            }
+            if (maxVal < 1e-10) return null;
+            [M[k], M[maxRow]] = [M[maxRow], M[k]];
+
+            for (let i = k + 1; i < n; i++) {
+                const factor = M[i][k] / M[k][k];
+                for (let j = k; j <= n; j++) M[i][j] -= factor * M[k][j];
+            }
+        }
+
+        const x = new Array(n).fill(0);
+        for (let i = n - 1; i >= 0; i--) {
+            let sum = M[i][n];
+            for (let j = i + 1; j < n; j++) sum -= M[i][j] * x[j];
+            x[i] = sum / M[i][i];
+        }
+        return x;
+    }
+
+    function resolverArmadura(m) {
+        const j = m.nodos.length;
+        const b = m.barras.length;
+
+        if (j === 0 && b === 0) return { vacio: true };
+
+        const incReacciones = [];
+        m.apoyos.forEach(ap => {
+            if (ap.tipo === 'fijo') {
+                incReacciones.push({ label: `R_${ap.nodo}x`, nodo: ap.nodo, ux: 1, uy: 0, desc: `Apoyo Fijo ${ap.nodo} (Horizontal)` });
+                incReacciones.push({ label: `R_${ap.nodo}y`, nodo: ap.nodo, ux: 0, uy: 1, desc: `Apoyo Fijo ${ap.nodo} (Vertical)` });
+            } else if (ap.tipo === 'rodillo_y') {
+                incReacciones.push({ label: `R_${ap.nodo}y`, nodo: ap.nodo, ux: 0, uy: 1, desc: `Rodillo Horizontal ${ap.nodo}` });
+            } else if (ap.tipo === 'rodillo_x') {
+                incReacciones.push({ label: `R_${ap.nodo}x`, nodo: ap.nodo, ux: 1, uy: 0, desc: `Rodillo Vertical ${ap.nodo}` });
+            } else {
+                const rad = (ap.ang * Math.PI) / 180;
+                incReacciones.push({ label: `R_${ap.nodo}`, nodo: ap.nodo, ux: -Math.sin(rad), uy: Math.cos(rad), desc: `Rodillo Inclinado ${ap.nodo} (${ap.ang}°)` });
+            }
+        });
+
+        const r = incReacciones.length;
+        const numEq = 2 * j;
+        const numInc = b + r;
+
+        if (numInc < numEq) {
+            return { valido: false, mensaje: `Sistema inconsistente: faltan datos (b + r = ${numInc}, 2j = ${numEq}).` };
+        }
+        if (numInc > numEq) {
+            return { valido: false, mensaje: `Sistema inconsistente: sobran restricciones (b + r = ${numInc}, 2j = ${numEq}).` };
+        }
+
+        const A = Array.from({ length: numEq }, () => new Array(numInc).fill(0));
+        const rhs = new Array(numEq).fill(0);
+        const idxNodo = {};
+
+        m.nodos.forEach((n, i) => {
+            idxNodo[n.id] = i;
+            rhs[2 * i] = -n.fx;
+            rhs[2 * i + 1] = -n.fy;
+        });
+
+        m.barras.forEach((bar, col) => {
+            const i1 = idxNodo[bar.n1];
+            const i2 = idxNodo[bar.n2];
+            A[2 * i1][col] += bar.cx;
+            A[2 * i1 + 1][col] += bar.cy;
+            A[2 * i2][col] -= bar.cx;
+            A[2 * i2 + 1][col] -= bar.cy;
+        });
+
+        incReacciones.forEach((reac, k) => {
+            const col = b + k;
+            const iN = idxNodo[reac.nodo];
+            A[2 * iN][col] += reac.ux;
+            A[2 * iN + 1][col] += reac.uy;
+        });
+
+        const sol = resolverSistemaLineal(A, rhs);
+        if (!sol) {
+            return { valido: false, mensaje: 'Sistema inconsistente: apoyos o geometría inestables.' };
+        }
+
+        const fuerzasBarras = m.barras.map((bar, i) => {
+            let f = sol[i];
+            if (Math.abs(f) < 1e-8) f = 0;
+            const estado = f === 0 ? 'Fuerza Cero' : (f > 0 ? 'Tracción (T)' : 'Compresión (C)');
+            return { ...bar, fuerza: f, estado };
+        });
+
+        const reacciones = incReacciones.map((reac, k) => {
+            let val = sol[b + k];
+            if (Math.abs(val) < 1e-8) val = 0;
+            return { ...reac, valor: val, rx: val * reac.ux, ry: val * reac.uy };
+        });
+
+        let sumFxGlobal = 0, sumFyGlobal = 0, sumMGlobal = 0;
+        const eqFxGlobal = [], eqFyGlobal = [], eqMGlobal = [];
+
+        m.nodos.forEach(n => {
+            if (Math.abs(n.fx) > 1e-9) {
+                sumFxGlobal += n.fx;
+                eqFxGlobal.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(2)} (${n.id})`);
+            }
+            if (Math.abs(n.fy) > 1e-9) {
+                sumFyGlobal += n.fy;
+                eqFyGlobal.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(2)} (${n.id})`);
+                const mz = n.x * n.fy;
+                if (Math.abs(mz) > 1e-9) {
+                    sumMGlobal += mz;
+                    eqMGlobal.push(`(${n.fy.toFixed(2)})·(${n.x.toFixed(2)})`);
+                }
+            }
+            if (Math.abs(n.fx) > 1e-9 && Math.abs(n.y) > 1e-9) {
+                const mz = -n.y * n.fx;
+                sumMGlobal += mz;
+                eqMGlobal.push(`-(${n.fx.toFixed(2)})·(${n.y.toFixed(2)})`);
+            }
+        });
+
+        reacciones.forEach(re => {
+            const n = m.mapNodos[re.nodo];
+            if (Math.abs(re.rx) > 1e-9) {
+                sumFxGlobal += re.rx;
+                eqFxGlobal.push(`${re.label}(${re.rx.toFixed(2)})`);
+            }
+            if (Math.abs(re.ry) > 1e-9) {
+                sumFyGlobal += re.ry;
+                eqFyGlobal.push(`${re.label}(${re.ry.toFixed(2)})`);
+            }
+            const mzR = n.x * re.ry - n.y * re.rx;
+            if (Math.abs(mzR) > 1e-9) {
+                sumMGlobal += mzR;
+                eqMGlobal.push(`M_${re.label}(${mzR.toFixed(2)})`);
+            }
+        });
+
+        const auditoriaNodos = m.nodos.map(n => {
+            let rxN = n.fx, ryN = n.fy;
+            const expX = [], numX = [];
+            const expY = [], numY = [];
+            const vectoresDCL = [];
+            const detalleBarras = [];
+
+            if (Math.abs(n.fx) > 1e-9) {
+                expX.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(2)} ${m.uFuerza}`);
+                numX.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(3)}`);
+                vectoresDCL.push({
+                    etiqueta: fmtDir(n.fx, 'Der', 'Izq') + ` ${m.uFuerza}`,
+                    ux: Math.sign(n.fx), uy: 0,
+                    color: '#DC2626'
+                });
+            }
+            if (Math.abs(n.fy) > 1e-9) {
+                expY.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(2)} ${m.uFuerza}`);
+                numY.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(3)}`);
+                vectoresDCL.push({
+                    etiqueta: fmtDir(n.fy, 'Arr', 'Aba') + ` ${m.uFuerza}`,
+                    ux: 0, uy: Math.sign(n.fy),
+                    color: '#DC2626'
+                });
+            }
+
+            reacciones.filter(r => r.nodo === n.id).forEach(r => {
+                rxN += r.rx; ryN += r.ry;
+                if (Math.abs(r.ux) > 1e-9) {
+                    expX.push(`${r.rx >= 0 ? '+' : ''}${r.label}`);
+                    numX.push(`${r.rx >= 0 ? '+' : ''}${r.rx.toFixed(3)}`);
+                    if (Math.abs(r.valor) > 1e-9) {
+                        vectoresDCL.push({
+                            etiqueta: `${r.label}=${fmtDir(r.rx, 'Der', 'Izq')}`,
+                            ux: Math.sign(r.rx) * Math.abs(r.ux),
+                            uy: Math.sign(r.ry) * Math.abs(r.uy),
+                            color: '#4B1C71'
+                        });
+                    }
+                }
+                if (Math.abs(r.uy) > 1e-9 && Math.abs(r.ux) <= 1e-9) {
+                    expY.push(`${r.ry >= 0 ? '+' : ''}${r.label}`);
+                    numY.push(`${r.ry >= 0 ? '+' : ''}${r.ry.toFixed(3)}`);
+                    if (Math.abs(r.valor) > 1e-9) {
+                        vectoresDCL.push({
+                            etiqueta: `${r.label}=${fmtDir(r.ry, 'Arr', 'Aba')}`,
+                            ux: 0, uy: Math.sign(r.ry),
+                            color: '#4B1C71'
+                        });
+                    }
+                }
+            });
+
+            fuerzasBarras.forEach(bar => {
+                if (bar.n1 === n.id || bar.n2 === n.id) {
+                    const dir = (bar.n1 === n.id) ? 1 : -1;
+                    const cx = dir * bar.cx, cy = dir * bar.cy;
+                    const contribX = bar.fuerza * cx;
+                    const contribY = bar.fuerza * cy;
+                    rxN += contribX;
+                    ryN += contribY;
+
+                    if (Math.abs(cx) > 1e-9) {
+                        expX.push(`${cx >= 0 ? '+' : '-'}${Math.abs(cx).toFixed(3)}·F_${bar.id}`);
+                        numX.push(`${contribX >= 0 ? '+' : ''}${contribX.toFixed(3)}`);
+                    }
+                    if (Math.abs(cy) > 1e-9) {
+                        expY.push(`${cy >= 0 ? '+' : '-'}${Math.abs(cy).toFixed(3)}·F_${bar.id}`);
+                        numY.push(`${contribY >= 0 ? '+' : ''}${contribY.toFixed(3)}`);
+                    }
+
+                    const esComp = bar.fuerza < -1e-8;
+                    const angStr = (Math.abs(cx) > 1e-4 && Math.abs(cy) > 1e-4) ? ` (${bar.angDeg.toFixed(1)}°)` : '';
+                    vectoresDCL.push({
+                        etiqueta: `F_${bar.id}${angStr}`,
+                        ux: esComp ? -cx : cx,
+                        uy: esComp ? -cy : cy,
+                        color: bar.fuerza > 1e-8 ? '#1D4ED8' : (esComp ? '#F37021' : '#64748B')
+                    });
+
+                    detalleBarras.push({
+                        id: bar.id,
+                        nOtro: bar.n1 === n.id ? bar.n2 : bar.n1,
+                        L: bar.L,
+                        cx, cy,
+                        angDeg: bar.angDeg,
+                        fuerza: bar.fuerza,
+                        estado: bar.estado
+                    });
+                }
+            });
+
+            return {
+                nodo: n,
+                vectoresDCL,
+                detalleBarras,
+                expX: expX.join(' ') || '0',
+                numX: numX.join(' ') || '0.000',
+                expY: expY.join(' ') || '0',
+                numY: numY.join(' ') || '0.000',
+                errX: rxN,
+                errY: ryN
+            };
+        });
+
+        const seccion = analizarMetodoSecciones(m, fuerzasBarras, reacciones);
+
+        return {
+            valido: true,
+            fuerzasBarras,
+            reacciones,
+            auditoriaNodos,
+            eqFxGlobal: eqFxGlobal.join(' ') || '0',
+            eqFyGlobal: eqFyGlobal.join(' ') || '0',
+            eqMGlobal: eqMGlobal.join(' ') || '0',
+            sumFxGlobal, sumFyGlobal, sumMGlobal,
+            seccion
+        };
+    }
+
+    function analizarMetodoSecciones(m, fuerzasBarras, reacciones) {
+        const unicas = [...new Set(m.corteIds)].filter(Boolean);
+        if (unicas.length !== 3) {
+            return { valido: false, msg: 'Selecciona 3 barras distintas en el panel 5 o haciendo clic en la gráfica 2D.' };
+        }
+
+        const cortadas = unicas.map(id => fuerzasBarras.find(b => b.id === id)).filter(Boolean);
+        if (cortadas.length !== 3) return { valido: false, msg: 'Barras de corte inválidas.' };
+
+        const adj = {};
+        m.nodos.forEach(n => adj[n.id] = []);
+        fuerzasBarras.forEach(b => {
+            if (!unicas.includes(b.id)) { adj[b.n1].push(b.n2); adj[b.n2].push(b.n1); }
+        });
+
+        const visitados = new Set();
+        const cola = [m.nodos[0].id];
+        visitados.add(m.nodos[0].id);
+        while (cola.length > 0) {
+            const curr = cola.shift();
+            adj[curr].forEach(v => { if (!visitados.has(v)) { visitados.add(v); cola.push(v); } });
+        }
+
+        if (visitados.size === 0 || visitados.size === m.nodos.length) {
+            return { valido: false, msg: `Las barras (${unicas.join(', ')}) no dividen la armadura en dos partes.` };
+        }
+
+        const cruzan = cortadas.every(b => visitados.has(b.n1) !== visitados.has(b.n2));
+        if (!cruzan) {
+            return { valido: false, msg: `El corte (${unicas.join(', ')}) incluye una barra que no cruza la sección.` };
+        }
+
+        const grupo1 = m.nodos.filter(n => visitados.has(n.id));
+        const grupo2 = m.nodos.filter(n => !visitados.has(n.id));
+
+        const esDer = (m.ladoSeccion === 'der');
+        const nodosElegidos = esDer ? grupo2 : grupo1;
+        const setElegido = new Set(nodosElegidos.map(n => n.id));
+
+        let fxSec = 0, fySec = 0, mSec = 0;
+        const terminosFx = [], terminosFy = [], terminosM = [];
+
+        nodosElegidos.forEach(n => {
+            if (Math.abs(n.fx) > 1e-9) {
+                fxSec += n.fx;
+                terminosFx.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(2)} (F_${n.id}x)`);
+            }
+            if (Math.abs(n.fy) > 1e-9) {
+                fySec += n.fy;
+                terminosFy.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(2)} (F_${n.id}y)`);
+                const mz = n.x * n.fy;
+                if (Math.abs(mz) > 1e-9) {
+                    mSec += mz;
+                    terminosM.push(`${mz >= 0 ? '+' : ''}${mz.toFixed(2)} (${n.id}y)`);
+                }
+            }
+        });
+
+        reacciones.filter(r => setElegido.has(r.nodo)).forEach(r => {
+            const n = m.mapNodos[r.nodo];
+            if (Math.abs(r.rx) > 1e-9) {
+                fxSec += r.rx;
+                terminosFx.push(`${r.rx >= 0 ? '+' : ''}${r.rx.toFixed(2)} (${r.label})`);
+            }
+            if (Math.abs(r.ry) > 1e-9) {
+                fySec += r.ry;
+                terminosFy.push(`${r.ry >= 0 ? '+' : ''}${r.ry.toFixed(2)} (${r.label})`);
+            }
+            const mzR = n.x * r.ry - n.y * r.rx;
+            if (Math.abs(mzR) > 1e-9) {
+                mSec += mzR;
+                terminosM.push(`${mzR >= 0 ? '+' : ''}${mzR.toFixed(2)} (${r.label})`);
+            }
+        });
+
+        const fuerzasCorte = cortadas.map(b => {
+            const dentro = setElegido.has(b.n1) ? m.mapNodos[b.n1] : m.mapNodos[b.n2];
+            const dir = setElegido.has(b.n1) ? 1 : -1;
+            const fx = b.fuerza * dir * b.cx;
+            const fy = b.fuerza * dir * b.cy;
+            fxSec += fx; fySec += fy;
+            const mzB = dentro.x * fy - dentro.y * fx;
+            mSec += mzB;
+
+            if (Math.abs(fx) > 1e-9) terminosFx.push(`${fx >= 0 ? '+' : ''}${fx.toFixed(2)} (${b.id}x)`);
+            if (Math.abs(fy) > 1e-9) terminosFy.push(`${fy >= 0 ? '+' : ''}${fy.toFixed(2)} (${b.id}y)`);
+            if (Math.abs(mzB) > 1e-9) terminosM.push(`${mzB >= 0 ? '+' : ''}${mzB.toFixed(2)} (${b.id})`);
+
+            return { ...b, nodoCorte: dentro.id, fx, fy, mzB };
+        });
+
+        return {
+            valido: true,
+            ladoNombre: esDer ? 'Lado Derecho' : 'Lado Izquierdo',
+            setElegido,
+            unicas,
+            nodosElegidos: nodosElegidos.map(n => n.id),
+            fuerzasCorte,
+            terminosFx: terminosFx.join(' ') || '0',
+            terminosFy: terminosFy.join(' ') || '0',
+            terminosM: terminosM.join(' ') || '0',
+            errFx: fxSec, errFy: fySec, errM: mSec
+        };
+    }
+
+    function obtenerAnguloApoyoCanvas(ap, n, centroide) {
+        // Orientación física respecto al centroide para que la base/pared quede hacia afuera
+        const dxC = n.x - centroide.x;
+        const dyC = n.y - centroide.y;
+
+        if (ap.tipo === 'rodillo_x') {
+            // Rodillo vertical (restringe X): pared a la derecha si está a la derecha del centroide, o izquierda si está a la izquierda
+            return dxC >= 0 ? -Math.PI / 2 : Math.PI / 2;
+        }
+        if (ap.tipo === 'rodillo_y') {
+            // Rodillo horizontal (restringe Y): piso abajo si está debajo del centroide, o techo arriba si está encima
+            return dyC > 0.2 ? Math.PI : 0;
+        }
+        if (ap.tipo === 'rodillo_ang') {
+            return -(ap.ang * Math.PI) / 180;
+        }
+        // Apoyo fijo: si está claramente en pared lateral y arriba, o abajo
+        if (Math.abs(dyC) < 0.1 && Math.abs(dxC) > 0.5) {
+            return dxC > 0 ? -Math.PI / 2 : Math.PI / 2;
+        }
+        return dyC > 0.35 ? Math.PI : 0;
+    }
+
+    function dibujarSimboloApoyo2D(ctx, px, py, ap, n, centroide) {
+        ctx.save();
+        ctx.translate(px, py);
+        const rot = obtenerAnguloApoyoCanvas(ap, n, centroide);
+        ctx.rotate(rot);
+
+        if (ap.tipo === 'fijo') {
+            ctx.fillStyle = '#4B1C71';
+            ctx.strokeStyle = '#2B0D44';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-12, 18);
+            ctx.lineTo(12, 18);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-16, 18);
+            ctx.lineTo(16, 18);
+            ctx.stroke();
+            for (let x = -14; x <= 12; x += 5) {
+                ctx.beginPath();
+                ctx.moveTo(x, 18);
+                ctx.lineTo(x - 4, 24);
+                ctx.stroke();
+            }
+        } else {
+            ctx.fillStyle = '#F37021';
+            ctx.strokeStyle = '#9A3412';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-11, 15);
+            ctx.lineTo(11, 15);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(-6, 19.5, 3.8, 0, Math.PI * 2);
+            ctx.arc(6, 19.5, 3.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-15, 24);
+            ctx.lineTo(15, 24);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    function dibujarFlecha2D(ctx, x1, y1, x2, y2, color) {
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 8 * Math.cos(ang - 0.38), y2 - 8 * Math.sin(ang - 0.38));
+        ctx.lineTo(x2 - 8 * Math.cos(ang + 0.38), y2 - 8 * Math.sin(ang + 0.38));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function dibujar2D(m, res) {
+        const canvas = document.getElementById('canvas2D');
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 2;
+        const rect = canvas.getBoundingClientRect();
+        const W = rect.width || 560;
+        const H = 320;
+
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        if (m.nodos.length === 0) {
+            ctx.fillStyle = '#5C4970';
+            ctx.font = 'bold 13px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Agrega nodos (+ Nodo) o selecciona un ejercicio para dibujar en 2D', W / 2, H / 2);
+            ultimoMapa2D = null;
+            return;
+        }
+
+        const xs = m.nodos.map(n => n.x);
+        const ys = m.nodos.map(n => n.y);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+        const spanX = Math.max(1, maxX - minX);
+        const spanY = Math.max(1, maxY - minY);
+
+        const pad = 76;
+        const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+        const offsetX = (W - spanX * scale) / 2;
+        const offsetY = (H - spanY * scale) / 2;
+
+        const toX = (x) => offsetX + (x - minX) * scale;
+        const toY = (y) => H - (offsetY + (y - minY) * scale);
+
+        ultimoMapa2D = { toX, toY };
+
+        const listaB = (res && res.valido) ? res.fuerzasBarras : m.barras.map(b => ({ ...b, fuerza: 0 }));
+        listaB.forEach(b => {
+            const n1 = m.mapNodos[b.n1], n2 = m.mapNodos[b.n2];
+            const x1 = toX(n1.x), y1 = toY(n1.y), x2 = toX(n2.x), y2 = toY(n2.y);
+
+            const idxCorte = m.corteIds.indexOf(b.id);
+            const esCortada = idxCorte >= 0;
+            let col = '#64748B';
+            if (b.fuerza > 1e-8) col = '#1D4ED8';
+            else if (b.fuerza < -1e-8) col = '#EA580C';
+
+            ctx.save();
+            ctx.strokeStyle = esCortada ? '#4B1C71' : col;
+            ctx.lineWidth = esCortada ? 5 : 3.2;
+            if (esCortada) ctx.setLineDash([7, 4]);
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = '#200A33';
+            ctx.font = 'bold 10.5px Segoe UI';
+            ctx.textAlign = 'center';
+            const marca = esCortada ? ` [${idxCorte + 1}]` : '';
+            const tag = (res && res.valido) ? `${b.id}${marca}: ${b.fuerza.toFixed(1)}` : `${b.id}${marca}`;
+            ctx.fillText(tag, (x1 + x2) / 2, (y1 + y2) / 2 - 6);
+        });
+
+        m.apoyos.forEach(ap => {
+            const n = m.mapNodos[ap.nodo];
+            dibujarSimboloApoyo2D(ctx, toX(n.x), toY(n.y), ap, n, m.centroide);
+        });
+
+        m.nodos.forEach(n => {
+            const px = toX(n.x), py = toY(n.y);
+            if (Math.abs(n.fy) > 1e-9) {
+                const dirCanvasY = n.fy < 0 ? 1 : -1;
+                dibujarFlecha2D(ctx, px, py - dirCanvasY * 42, px, py - dirCanvasY * 9, '#DC2626');
+                ctx.fillStyle = '#B91C1C';
+                ctx.font = 'bold 11px Segoe UI';
+                ctx.textAlign = 'left';
+                ctx.fillText(fmtDir(n.fy, '↑', '↓') + ` ${m.uFuerza}`, px + 10, py - dirCanvasY * 28);
+            }
+            if (Math.abs(n.fx) > 1e-9) {
+                const dirCanvasX = n.fx > 0 ? 1 : -1;
+                dibujarFlecha2D(ctx, px - dirCanvasX * 42, py, px - dirCanvasX * 9, py, '#DC2626');
+                ctx.fillStyle = '#B91C1C';
+                ctx.font = 'bold 11px Segoe UI';
+                ctx.textAlign = 'center';
+                ctx.fillText(fmtDir(n.fx, '→', '←') + ` ${m.uFuerza}`, px - dirCanvasX * 26, py - 10);
+            }
+        });
+
+        m.nodos.forEach(n => {
+            const px = toX(n.x), py = toY(n.y);
+            const seleccionado = (nodoSeleccionado2D === n.id);
+            ctx.fillStyle = seleccionado ? '#F37021' : '#FFFFFF';
+            ctx.strokeStyle = seleccionado ? '#2B0D44' : '#4B1C71';
+            ctx.lineWidth = seleccionado ? 3.5 : 2.5;
+            ctx.beginPath();
+            ctx.arc(px, py, seleccionado ? 8 : 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#2B0D44';
+            ctx.font = 'bold 12px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${n.id} (${n.x},${n.y})`, px, py - 12);
+        });
+    }
+
+    function dibujarDCLNodo(canvas, an) {
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 2;
+        const rect = canvas.getBoundingClientRect();
+        const W = rect.width || 340;
+        const H = 185;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        const cx = W / 2;
+        const cy = H / 2 + 4;
+
+        ctx.save();
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(22, cy); ctx.lineTo(W - 22, cy);
+        ctx.moveTo(cx, 16); ctx.lineTo(cx, H - 14);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 10px Segoe UI';
+        ctx.fillText('+X', W - 20, cy - 5);
+        ctx.fillText('+Y', cx + 6, 22);
+
+        const radio = 44;
+        an.vectoresDCL.forEach((v, idx) => {
+            const norm = Math.hypot(v.ux, v.uy) || 1;
+            const dx = (v.ux / norm) * radio;
+            const dy = -(v.uy / norm) * radio;
+
+            dibujarFlecha2D(ctx, cx, cy, cx + dx, cy + dy, v.color);
+
+            ctx.fillStyle = v.color;
+            ctx.font = 'bold 10.5px Segoe UI';
+            const lx = cx + dx * 1.18;
+            const ly = cy + dy * 1.18 + (idx % 2 === 0 ? -4 : 11);
+            ctx.textAlign = dx >= 0 ? 'left' : 'right';
+            ctx.fillText(v.etiqueta, lx, ly);
+        });
+
+        ctx.fillStyle = '#4B1C71';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function dibujarTodosDCL(m, res) {
+        const lista = m.filtroNudo === 'TODOS'
+            ? res.auditoriaNodos
+            : res.auditoriaNodos.filter(a => a.nodo.id === m.filtroNudo);
+
+        lista.forEach(an => {
+            const c = document.getElementById(`dcl-${an.nodo.id}`);
+            if (c) dibujarDCLNodo(c, an);
+        });
+    }
+
+    function dibujarGraficaSeccion(m, sec) {
+        const canvas = document.getElementById('canvasSeccion');
+        if (!canvas || m.nodos.length === 0) return;
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 2;
+        const rect = canvas.getBoundingClientRect();
+        const W = rect.width || 700;
+        const H = 240;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        const xs = m.nodos.map(n => n.x);
+        const ys = m.nodos.map(n => n.y);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+        const spanX = Math.max(1, maxX - minX);
+        const spanY = Math.max(1, maxY - minY);
+
+        const pad = 48;
+        const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+        const offX = (W - spanX * scale) / 2;
+        const offY = (H - spanY * scale) / 2;
+        const toX = (x) => offX + (x - minX) * scale;
+        const toY = (y) => H - (offY + (y - minY) * scale);
+
+        m.barras.forEach(b => {
+            const n1 = m.mapNodos[b.n1], n2 = m.mapNodos[b.n2];
+            const x1 = toX(n1.x), y1 = toY(n1.y), x2 = toX(n2.x), y2 = toY(n2.y);
+            const esCortada = sec.unicas.includes(b.id);
+            const ambosEnLado = sec.setElegido.has(b.n1) && sec.setElegido.has(b.n2);
+
+            ctx.save();
+            if (esCortada) {
+                ctx.strokeStyle = '#DC2626';
+                ctx.lineWidth = 4;
+                ctx.setLineDash([6, 4]);
+            } else if (ambosEnLado) {
+                ctx.strokeStyle = '#4B1C71';
+                ctx.lineWidth = 3.5;
+            } else {
+                ctx.strokeStyle = '#CBD5E1';
+                ctx.lineWidth = 2;
+            }
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = esCortada ? '#B91C1C' : (ambosEnLado ? '#2B0D44' : '#94A3B8');
+            ctx.font = 'bold 10.5px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText(b.id, (x1 + x2) / 2, (y1 + y2) / 2 - 5);
+        });
+
+        m.nodos.forEach(n => {
+            const activo = sec.setElegido.has(n.id);
+            ctx.fillStyle = activo ? '#F37021' : '#E2E8F0';
+            ctx.strokeStyle = activo ? '#2B0D44' : '#94A3B8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(toX(n.x), toY(n.y), 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = activo ? '#2B0D44' : '#94A3B8';
+            ctx.font = 'bold 11px Segoe UI';
+            ctx.fillText(n.id, toX(n.x), toY(n.y) - 10);
+        });
+    }
+
+    function distPuntoSegmento(px, py, x1, y1, x2, y2) {
+        const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+        if (l2 === 0) return Math.hypot(px - x1, py - y1);
+        let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+        t = Math.max(0, Math.min(1, t));
+        return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+    }
+
+    function manejarClic2D(evt) {
+        if (!ultimoMapa2D) return;
+        const m = leerModelo();
+        const rect = evt.target.getBoundingClientRect();
+        const px = evt.clientX - rect.left;
+        const py = evt.clientY - rect.top;
+        const { toX, toY } = ultimoMapa2D;
+
+        if (modo2D === 'conectar') {
+            let nodoClic = null;
+            for (const n of m.nodos) {
+                if (Math.hypot(px - toX(n.x), py - toY(n.y)) <= 13) {
+                    nodoClic = n.id;
+                    break;
+                }
+            }
+            if (!nodoClic) return;
+
+            if (!nodoSeleccionado2D) {
+                nodoSeleccionado2D = nodoClic;
+                document.getElementById('estado2D').textContent = `Nodo ${nodoClic} seleccionado → Clic en 2º nodo`;
+                actualizarTodo();
+            } else if (nodoSeleccionado2D === nodoClic) {
+                nodoSeleccionado2D = null;
+                document.getElementById('estado2D').textContent = 'Selección cancelada';
+                actualizarTodo();
+            } else {
+                const nA = nodoSeleccionado2D;
+                const nB = nodoClic;
+                nodoSeleccionado2D = null;
+
+                const yaExiste = m.barras.some(b => (b.n1 === nA && b.n2 === nB) || (b.n1 === nB && b.n2 === nA));
+                if (!yaExiste) {
+                    agregarBarra('', nA, nB, true);
+                    document.getElementById('estado2D').textContent = `Barra conectada entre ${nA} y ${nB}`;
+                } else {
+                    document.getElementById('estado2D').textContent = `Ya existe una barra entre ${nA} y ${nB}`;
+                    actualizarTodo();
+                }
+            }
+        } else if (modo2D === 'corte') {
+            let barraClic = null;
+            let menorDist = 12;
+            for (const b of m.barras) {
+                const n1 = m.mapNodos[b.n1], n2 = m.mapNodos[b.n2];
+                const d = distPuntoSegmento(px, py, toX(n1.x), toY(n1.y), toX(n2.x), toY(n2.y));
+                if (d < menorDist) {
+                    menorDist = d;
+                    barraClic = b.id;
+                }
+            }
+            if (!barraClic) return;
+
+            const sels = ['secB1', 'secB2', 'secB3'].map(id => document.getElementById(id));
+            const idxYaMarcada = sels.findIndex(s => s.value === barraClic);
+
+            if (idxYaMarcada >= 0) {
+                sels[idxYaMarcada].value = '';
+                cursorCorte = idxYaMarcada;
+            } else {
+                sels[cursorCorte].value = barraClic;
+                cursorCorte = (cursorCorte + 1) % 3;
+            }
+
+            const marcadas = sels.map(s => s.value).filter(Boolean);
+            document.getElementById('estado2D').textContent = `Corte (${marcadas.length}/3): [${marcadas.join(', ') || 'ninguna'}]`;
+            actualizarTodo();
+        }
+    }
+
+    function init3D() {
+        const cont = document.getElementById('container3D');
+        const W = cont.clientWidth || 540;
+        const H = cont.clientHeight || 357;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 1000);
+        camera.position.set(0, 2.5, 8.5);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(W, H);
+        renderer.setPixelRatio(window.devicePixelRatio || 2);
+        cont.appendChild(renderer.domElement);
+
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+        const d1 = new THREE.DirectionalLight(0xffffff, 0.85);
+        d1.position.set(6, 12, 8);
+        scene.add(d1);
+
+        const grid = new THREE.GridHelper(14, 14, 0x9b7bb8, 0xd6bfeb);
+        grid.position.y = -2.2;
+        scene.add(grid);
+
+        trussGroup = new THREE.Group();
+        scene.add(trussGroup);
+        is3DReady = true;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+    }
+
+    function resetCamara3D() {
+        if (!camera || !controls) return;
+        camera.position.set(0, 2.5, 8.5);
+        controls.target.set(0, 0, 0);
+        controls.update();
+    }
+
+    function vistaFrontal3D() {
+        if (!camera || !controls) return;
+        camera.position.set(0, 0, 9.2);
+        controls.target.set(0, 0, 0);
+        controls.update();
+    }
+
+    function crearApoyo3D(ap, posV3, n, centroide) {
+        const g = new THREE.Group();
+        g.position.copy(posV3);
+
+        if (ap.tipo === 'fijo') {
+            const matFijo = new THREE.MeshStandardMaterial({ color: 0x4B1C71, metalness: 0.4, roughness: 0.35 });
+            const piramide = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.44, 4), matFijo);
+            piramide.rotation.y = Math.PI / 4;
+            piramide.position.y = -0.22;
+
+            const placa = new THREE.Mesh(
+                new THREE.BoxGeometry(0.68, 0.10, 0.52),
+                new THREE.MeshStandardMaterial({ color: 0x2B0D44, metalness: 0.5, roughness: 0.3 })
+            );
+            placa.position.y = -0.48;
+            g.add(piramide, placa);
+        } else {
+            const matRod = new THREE.MeshStandardMaterial({ color: 0xF37021, metalness: 0.35, roughness: 0.35 });
+            const prisma = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.36, 4), matRod);
+            prisma.rotation.y = Math.PI / 4;
+            prisma.position.y = -0.18;
+
+            const matRueda = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, metalness: 0.6, roughness: 0.2 });
+            const r1 = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.38, 16), matRueda);
+            r1.rotation.x = Math.PI / 2;
+            r1.position.set(-0.11, -0.42, 0);
+
+            const r2 = r1.clone();
+            r2.position.x = 0.11;
+
+            const riel = new THREE.Mesh(
+                new THREE.BoxGeometry(0.64, 0.06, 0.48),
+                new THREE.MeshStandardMaterial({ color: 0x94A3B8 })
+            );
+            riel.position.y = -0.51;
+
+            g.add(prisma, r1, r2, riel);
+        }
+
+        const rot2D = obtenerAnguloApoyoCanvas(ap, n, centroide);
+        g.rotation.z = -rot2D;
+        return g;
+    }
+
+    function renderizar3D(m, res) {
+        if (!is3DReady) init3D();
+        while (trussGroup.children.length > 0) trussGroup.remove(trussGroup.children[0]);
+        if (m.nodos.length === 0) return;
+
+        const xs = m.nodos.map(n => n.x);
+        const ys = m.nodos.map(n => n.y);
+        const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+        const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+        const maxDim = Math.max(1, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+        const sc = 5.5 / maxDim;
+        const toV3 = (n) => new THREE.Vector3((n.x - cx) * sc, (n.y - cy) * sc, 0);
+
+        m.nodos.forEach(n => {
+            const v = toV3(n);
+            const sph = new THREE.Mesh(
+                new THREE.SphereGeometry(0.11, 20, 20),
+                new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.4, roughness: 0.3 })
+            );
+            sph.position.copy(v);
+            trussGroup.add(sph);
+
+            if (Math.abs(n.fy) > 1e-9) {
+                const fGroup = new THREE.Group();
+                const matF = new THREE.MeshStandardMaterial({ color: 0xDC2626 });
+                const cil = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 12), matF);
+                cil.position.y = 0.45;
+                const cono = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.20, 14), matF);
+                cono.rotation.x = Math.PI;
+                cono.position.y = 0.16;
+                fGroup.add(cil, cono);
+                fGroup.position.copy(v);
+                if (n.fy > 0) fGroup.rotation.z = Math.PI;
+                trussGroup.add(fGroup);
+            }
+        });
+
+        m.apoyos.forEach(ap => {
+            const n = m.mapNodos[ap.nodo];
+            trussGroup.add(crearApoyo3D(ap, toV3(n), n, m.centroide));
+        });
+
+        const listaB = (res && res.valido) ? res.fuerzasBarras : m.barras.map(b => ({ ...b, fuerza: 0 }));
+        listaB.forEach(b => {
+            const v1 = toV3(m.mapNodos[b.n1]), v2 = toV3(m.mapNodos[b.n2]);
+            const dir = new THREE.Vector3().subVectors(v2, v1);
+            const len = dir.length();
+
+            let col = 0x64748B;
+            if (b.fuerza > 1e-8) col = 0x1D4ED8;
+            else if (b.fuerza < -1e-8) col = 0xF37021;
+
+            const cyl = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.065, 0.065, len, 16),
+                new THREE.MeshStandardMaterial({ color: col, metalness: 0.35, roughness: 0.35 })
+            );
+            cyl.position.copy(v1).add(v2).multiplyScalar(0.5);
+            cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+            trussGroup.add(cyl);
+        });
+    }
+
+    function limpiarResultados() {
+        document.getElementById('desgloseGlobal').innerHTML = '';
+        document.getElementById('tablaReacciones').innerHTML = '';
+        document.getElementById('tablaBarras').innerHTML = '';
+        document.getElementById('contenedorNudos').innerHTML = '';
+        document.getElementById('contenedorSecciones').innerHTML = '';
+    }
+
+    function actualizarTodo() {
+        const m = leerModelo();
+        const res = resolverArmadura(m);
+        ultimoModelo = m;
+        ultimoResultado = res;
+
+        dibujar2D(m, res);
+        renderizar3D(m, res);
+
+        const aviso = document.getElementById('avisoEstado');
+
+        if (res.vacio) {
+            aviso.style.display = 'none';
+            limpiarResultados();
+            return;
+        }
+
+        if (!res.valido) {
+            aviso.style.display = 'inline-block';
+            aviso.textContent = res.mensaje;
+            limpiarResultados();
+            return;
+        }
+
+        aviso.style.display = 'none';
+
+        document.getElementById('desgloseGlobal').innerHTML = `
+            <div class="step-card">
+                <strong>📐 Equilibrio Global (Cálculo de Reacciones):</strong>
+                <div class="eq-box">
+                    • ∑Fx = ${res.eqFxGlobal} = <b>${res.sumFxGlobal.toFixed(4)} ${m.uFuerza}</b><br>
+                    • ∑Fy = ${res.eqFyGlobal} = <b>${res.sumFyGlobal.toFixed(4)} ${m.uFuerza}</b><br>
+                    • ∑M<sub>(0,0)</sub> = ${res.eqMGlobal} = <b>${res.sumMGlobal.toFixed(4)} ${m.uFuerza}·${m.uLong}</b>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('tablaReacciones').innerHTML = `
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Reacción</th><th>Descripción</th><th>Magnitud (${m.uFuerza})</th><th>Sentido</th><th>Rx</th><th>Ry</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${res.reacciones.map(r => {
+                        const sentido = Math.abs(r.ux) > Math.abs(r.uy)
+                            ? fmtDir(r.rx, 'Derecha (+X)', 'Izquierda (-X)')
+                            : fmtDir(r.ry, 'Arriba (+Y)', 'Abajo (-Y)');
+                        return `
+                            <tr>
+                                <td><strong>${r.label}</strong></td>
+                                <td>${r.desc}</td>
+                                <td><strong>${Math.abs(r.valor).toFixed(4)} ${m.uFuerza}</strong></td>
+                                <td>${sentido}</td>
+                                <td>${r.rx.toFixed(4)} ${m.uFuerza}</td>
+                                <td>${r.ry.toFixed(4)} ${m.uFuerza}</td>
+                            </tr>
+                        `;
+                    }).join('')}
+                </tbody>
+            </table>
+        `;
+
+        document.getElementById('tablaBarras').innerHTML = `
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Barra</th><th>Nodos</th><th>Δx, Δy (${m.uLong})</th><th>Longitud L (${m.uLong})</th><th>cos θ / sen θ</th><th>Fuerza Axial (${m.uFuerza})</th><th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${res.fuerzasBarras.map(b => {
+                        const badge = b.fuerza === 0 ? 'badge-z' : (b.fuerza > 0 ? 'badge-t' : 'badge-c');
+                        return `
+                            <tr>
+                                <td><strong>${b.id}</strong></td>
+                                <td>${b.n1} — ${b.n2}</td>
+                                <td>${b.dx.toFixed(2)} / ${b.dy.toFixed(2)}</td>
+                                <td>${b.L.toFixed(4)}</td>
+                                <td>${b.cx.toFixed(3)} / ${b.cy.toFixed(3)}</td>
+                                <td><strong>${Math.abs(b.fuerza).toFixed(4)} ${m.uFuerza}</strong></td>
+                                <td><span class="${badge}">${b.estado}</span></td>
+                            </tr>
+                        `;
+                    }).join('')}
+                </tbody>
+            </table>
+        `;
+
+        const nodosMostrar = m.filtroNudo === 'TODOS'
+            ? res.auditoriaNodos
+            : res.auditoriaNodos.filter(a => a.nodo.id === m.filtroNudo);
+
+        document.getElementById('contenedorNudos').innerHTML = nodosMostrar.map(an => {
+            const listaF = an.detalleBarras.map(db => {
+                const signo = db.fuerza > 1e-8 ? 'Tracción (sale del nudo)' : (db.fuerza < -1e-8 ? 'Compresión (entra al nudo)' : 'Fuerza Cero');
+                return `<li><b>F_${db.id}</b> (${an.nodo.id}→${db.nOtro}, L=${db.L.toFixed(2)}${m.uLong}, θ=${db.angDeg.toFixed(2)}°): <b>${Math.abs(db.fuerza).toFixed(4)} ${m.uFuerza}</b> — ${signo}</li>`;
+            }).join('');
+
+            return `
+                <div class="step-card">
+                    <strong>📍 Nudo ${an.nodo.id}</strong> en (${an.nodo.x}, ${an.nodo.y}) ${m.uLong}
+                    <canvas id="dcl-${an.nodo.id}" class="dcl-canvas"></canvas>
+                    <div class="eq-box">
+                        <b>∑Fy = 0 ↑+ :</b> ${an.expY} = 0<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ${an.numY} = <b>${an.errY.toFixed(4)}</b><br>
+                        <b>∑Fx = 0 →+ :</b> ${an.expX} = 0<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ${an.numX} = <b>${an.errX.toFixed(4)}</b>
+                    </div>
+                    <ul style="margin:8px 0 0 18px; padding:0; font-size:12px;">
+                        ${listaF || '<li>Sin barras concurrentes.</li>'}
+                    </ul>
+                </div>
+            `;
+        }).join('');
+
+        dibujarTodosDCL(m, res);
+
+        const sec = res.seccion;
+        const contSec = document.getElementById('contenedorSecciones');
+        if (!sec.valido) {
+            contSec.innerHTML = `<div class="step-card orange">⚠️ ${sec.msg}</div>`;
+        } else {
+            contSec.innerHTML = `
+                <div class="step-card">
+                    <strong>✂️ Desglose — ${sec.ladoNombre} | Nodos: { ${sec.nodosElegidos.join(', ')} } | Barras Cortadas: { ${sec.unicas.join(', ')} }</strong>
+                    <canvas id="canvasSeccion" class="sec-canvas"></canvas>
+                    <div class="eq-box">
+                        • <b>∑Fx (${sec.ladoNombre}):</b> ${sec.terminosFx} = <b>${sec.errFx.toFixed(4)} ${m.uFuerza}</b><br>
+                        • <b>∑Fy (${sec.ladoNombre}):</b> ${sec.terminosFy} = <b>${sec.errFy.toFixed(4)} ${m.uFuerza}</b><br>
+                        • <b>∑M<sub>(0,0)</sub> (${sec.ladoNombre}):</b> ${sec.terminosM} = <b>${sec.errM.toFixed(4)} ${m.uFuerza}·${m.uLong}</b>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Barra Cortada</th><th>Nodo en Lado</th><th>cos θ / sen θ</th><th>Fx (${m.uFuerza})</th><th>Fy (${m.uFuerza})</th><th>Fuerza Axial (${m.uFuerza})</th><th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${sec.fuerzasCorte.map(fc => {
+                            const badge = fc.fuerza === 0 ? 'badge-z' : (fc.fuerza > 0 ? 'badge-t' : 'badge-c');
+                            return `
+                                <tr>
+                                    <td><strong>${fc.id}</strong> (${fc.n1}-${fc.n2})</td>
+                                    <td>${fc.nodoCorte}</td>
+                                    <td>${fc.cx.toFixed(3)} / ${fc.cy.toFixed(3)}</td>
+                                    <td>${fc.fx.toFixed(4)}</td>
+                                    <td>${fc.fy.toFixed(4)}</td>
+                                    <td><strong>${Math.abs(fc.fuerza).toFixed(4)} ${m.uFuerza}</strong></td>
+                                    <td><span class="${badge}">${fc.estado}</span></td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+            dibujarGraficaSeccion(m, sec);
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('canvas2D').addEventListener('click', manejarClic2D);
+        actualizarSelectores(['', '', ''], true);
+    });
+</script>
+</body>
+</html>
