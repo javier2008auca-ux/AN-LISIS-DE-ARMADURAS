@@ -29,12 +29,12 @@
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: radial-gradient(circle at top right, #F8F3FC 0%, var(--bg-page) 100%);
             margin: 0;
-            padding: 16px;
+            padding: 14px;
             color: var(--text-dark);
         }
 
         .container {
-            max-width: 1440px;
+            max-width: 1580px;
             margin: 0 auto;
             background: var(--uti-white);
             border-radius: 18px;
@@ -46,90 +46,149 @@
         .header-uti {
             background: linear-gradient(125deg, var(--uti-purple-dark) 0%, var(--uti-purple) 55%, var(--uti-purple-mid) 100%);
             color: var(--uti-white);
-            padding: 20px 32px;
+            padding: 18px 28px;
             border-bottom: 5px solid var(--uti-orange);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            gap: 18px;
             flex-wrap: wrap;
         }
 
-        .header-brand { display: flex; align-items: center; gap: 18px; }
+        .header-brand { display: flex; align-items: center; gap: 16px; }
 
         .logo-2d-box {
-            width: 78px;
-            height: 78px;
-            border-radius: 18px;
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
             background: linear-gradient(145deg, #FFFFFF 0%, #F7F2FC 100%);
             border: 2.5px solid var(--uti-orange);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.30);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 8px;
+            padding: 7px;
             flex-shrink: 0;
         }
 
         .logo-2d-box svg { width: 100%; height: 100%; display: block; }
 
         .header-main h4 {
-            margin: 0 0 4px 0;
-            font-size: 11.5px;
+            margin: 0 0 3px 0;
+            font-size: 11px;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--uti-orange);
             font-weight: 800;
         }
 
-        .header-main h1 { margin: 0 0 4px 0; font-size: 23px; font-weight: 800; color: var(--uti-white); }
-        .header-main p { margin: 0; font-size: 13px; color: var(--uti-purple-soft); }
+        .header-main h1 { margin: 0 0 3px 0; font-size: 21px; font-weight: 800; color: var(--uti-white); }
+        .header-main p { margin: 0; font-size: 12.5px; color: var(--uti-purple-soft); }
 
         .header-credit {
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 9px 15px;
+            padding: 8px 14px;
             border-radius: 12px;
             font-size: 12px;
             color: var(--uti-purple-soft);
             text-align: right;
-            line-height: 1.45;
+            line-height: 1.4;
         }
 
         .header-credit strong { color: var(--uti-white); font-size: 13.5px; }
 
-        .app-grid { display: grid; grid-template-columns: 420px 1fr; }
-        @media (max-width: 1100px) { .app-grid { grid-template-columns: 1fr; } }
+        .app-grid { display: grid; grid-template-columns: 410px 1fr; }
+        @media (max-width: 1120px) { .app-grid { grid-template-columns: 1fr; } }
 
         .sidebar {
             background: linear-gradient(180deg, var(--uti-purple-light) 0%, #EFE5FA 100%);
             border-right: 1px solid var(--uti-purple-border);
-            padding: 18px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            max-height: 1860px;
-            overflow-y: auto;
+            gap: 12px;
         }
 
         .card-box {
             background: var(--uti-white);
             border: 1px solid var(--uti-purple-border);
             border-radius: 12px;
-            padding: 13px 14px;
+            padding: 12px 13px;
             box-shadow: 0 3px 10px rgba(75, 28, 113, 0.05);
         }
 
         .card-header {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 800;
             color: var(--uti-purple);
             border-bottom: 2px solid var(--uti-purple-light);
-            padding-bottom: 7px;
-            margin-bottom: 10px;
+            padding-bottom: 6px;
+            margin-bottom: 9px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 6px;
+        }
+
+        .side-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            background: var(--uti-purple-soft);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--uti-purple-border);
+        }
+
+        .side-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--uti-purple-dark);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 7px 4px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+        }
+
+        .side-tab-btn.active {
+            background: var(--uti-purple);
+            color: #FFFFFF;
+            box-shadow: 0 2px 6px rgba(43, 13, 68, 0.25);
+        }
+
+        .side-panel-scroll {
+            max-height: 410px;
+            overflow-y: auto;
+            padding-right: 3px;
+        }
+
+        .history-list {
+            max-height: 125px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .history-item {
+            background: var(--uti-purple-light);
+            border: 1px solid var(--uti-purple-border);
+            border-radius: 8px;
+            padding: 7px 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .history-item:hover {
+            border-color: var(--uti-orange);
+            background: var(--uti-orange-light);
         }
 
         .sign-hint {
@@ -142,6 +201,27 @@
             line-height: 1.4;
         }
 
+        .unit-convert-bar {
+            margin-top: 8px;
+            padding: 6px 8px;
+            background: var(--uti-purple-light);
+            border: 1px solid var(--uti-purple-border);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--uti-purple-dark);
+        }
+
+        .unit-convert-bar input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            accent-color: var(--uti-orange);
+            cursor: pointer;
+        }
+
         .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
@@ -152,7 +232,7 @@
             padding: 6px 8px;
             border: 1px solid #BC9FDA;
             border-radius: 7px;
-            font-size: 12.8px;
+            font-size: 12.5px;
             background: var(--uti-white);
             color: var(--text-dark);
         }
@@ -172,14 +252,14 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
         }
 
-        .btn-add { background: var(--uti-purple); color: #fff; padding: 5px 10px; font-size: 11.5px; }
+        .btn-add { background: var(--uti-purple); color: #fff; padding: 5px 9px; font-size: 11px; }
         .btn-add:hover { background: var(--uti-purple-dark); }
-        .btn-orange { background: var(--uti-orange); color: #fff; padding: 5px 10px; font-size: 11.5px; }
+        .btn-orange { background: var(--uti-orange); color: #fff; padding: 5px 9px; font-size: 11px; }
         .btn-orange:hover { background: var(--uti-orange-dark); }
-        .btn-del { background: #DC2626; color: #fff; padding: 4px 8px; font-size: 11px; }
+        .btn-del { background: #DC2626; color: #fff; padding: 3px 7px; font-size: 10.5px; }
         .btn-del:hover { background: #991B1B; }
 
         .btn-calc {
@@ -187,7 +267,7 @@
             color: #fff;
             width: 100%;
             padding: 13px;
-            font-size: 14.5px;
+            font-size: 14px;
             border-radius: 10px;
             box-shadow: 0 6px 16px rgba(243, 112, 33, 0.32);
         }
@@ -198,8 +278,8 @@
             border: 1px solid var(--uti-purple-border);
             border-left: 4px solid var(--uti-purple);
             border-radius: 8px;
-            padding: 8px;
-            margin-bottom: 7px;
+            padding: 7px 8px;
+            margin-bottom: 6px;
         }
         .item-row.orange-accent { border-left-color: var(--uti-orange); background: var(--uti-orange-light); }
 
@@ -207,13 +287,19 @@
             font-size: 11.5px;
             color: var(--text-muted);
             text-align: center;
-            padding: 8px;
+            padding: 10px;
             background: var(--uti-purple-light);
             border-radius: 7px;
             border: 1px dashed #BC9FDA;
         }
 
-        .main-content { padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+        .main-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 0;
+        }
 
         .notice-err {
             border-radius: 10px;
@@ -226,27 +312,32 @@
             display: inline-block;
         }
 
-        .dual-viewers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        @media (max-width: 920px) { .dual-viewers { grid-template-columns: 1fr; } }
+        .stacked-viewers {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
 
         .viewer-card {
-            border: 1px solid var(--uti-purple-border);
-            border-radius: 13px;
+            border: 1.5px solid var(--uti-purple-border);
+            border-radius: 14px;
             overflow: hidden;
             background: #fff;
-            box-shadow: 0 5px 15px rgba(75, 28, 113, 0.07);
+            box-shadow: 0 8px 22px rgba(75, 28, 113, 0.08);
+            width: 100%;
         }
 
         .viewer-top {
             background: linear-gradient(90deg, var(--uti-purple-dark), var(--uti-purple));
             color: #fff;
-            padding: 9px 14px;
-            font-size: 12.5px;
+            padding: 10px 16px;
+            font-size: 13.5px;
             font-weight: 700;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
@@ -254,11 +345,11 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 7px 12px;
+            gap: 12px;
+            padding: 7px 14px;
             background: #FAF6FE;
             border-bottom: 1px solid var(--uti-purple-border);
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--text-dark);
             flex-wrap: wrap;
@@ -269,7 +360,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 8px 12px;
+            padding: 8px 14px;
             background: var(--uti-purple-light);
             border-bottom: 1px solid var(--uti-purple-border);
             font-size: 11.5px;
@@ -280,12 +371,14 @@
             background: #fff;
             color: var(--uti-purple-dark);
             border: 1px solid var(--uti-purple-border);
-            padding: 4px 9px;
+            padding: 5px 10px;
             border-radius: 6px;
             font-weight: 700;
             font-size: 11px;
             cursor: pointer;
+            transition: all 0.15s;
         }
+        .mode-btn:hover { border-color: var(--uti-orange); }
         .mode-btn.active {
             background: var(--uti-orange);
             color: #fff;
@@ -296,30 +389,47 @@
             background: rgba(243, 112, 33, 0.28);
             border: 1px solid rgba(243, 112, 33, 0.45);
             color: #FFF3EB;
-            padding: 2px 7px;
-            border-radius: 5px;
-            font-size: 10.5px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11px;
         }
 
-        #canvas2D { width: 100%; height: 320px; display: block; background: #fff; cursor: crosshair; }
+        #canvas2D, #canvasFuerzas2D {
+            width: 100%;
+            height: 520px;
+            display: block;
+            background: #FFFFFF;
+        }
+
+        #canvas2D { cursor: crosshair; }
+
         #container3D {
             width: 100%;
-            height: 357px;
+            height: 520px;
             position: relative;
             background: radial-gradient(circle at center, #FFFFFF 0%, #EAE0F5 100%);
             cursor: grab;
         }
 
-        .cam-bar { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px; z-index: 10; }
+        .cam-bar {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
         .cam-btn {
             background: var(--uti-purple-dark);
             color: #fff;
-            border: 1px solid var(--uti-orange);
-            border-radius: 6px;
-            padding: 4px 9px;
-            font-size: 11px;
+            border: 1.5px solid var(--uti-orange);
+            border-radius: 7px;
+            padding: 6px 12px;
+            font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
         .cam-btn:hover { background: var(--uti-orange); }
 
@@ -338,7 +448,7 @@
             background: var(--uti-purple-light);
             color: var(--uti-purple);
             border: 1px solid var(--uti-purple-border);
-            padding: 8px 15px;
+            padding: 9px 16px;
             border-radius: 8px;
             font-weight: 700;
             font-size: 13px;
@@ -393,11 +503,11 @@
             line-height: 1.6;
         }
 
-        .node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 14px; }
+        .node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 14px; }
 
         .dcl-canvas {
             width: 100%;
-            height: 185px;
+            height: 205px;
             display: block;
             background: #FFFFFF;
             border: 1px solid var(--uti-purple-border);
@@ -407,7 +517,7 @@
 
         .sec-canvas {
             width: 100%;
-            height: 240px;
+            height: 360px;
             display: block;
             background: #FFFFFF;
             border: 1px solid var(--uti-purple-border);
@@ -462,79 +572,117 @@
 
     <div class="app-grid">
         <aside class="sidebar">
+            <!-- EJEMPLOS Y SISTEMA DE UNIDADES -->
             <div class="card-box">
-                <div class="card-header"><span>📚 Ejercicios (Selección Opcional)</span></div>
+                <div class="card-header">
+                    <span>📚 Ejercicios & Unidades</span>
+                    <button type="button" class="btn btn-del" onclick="limpiarTodoModelo()" title="Vaciar todo para crear una cercha nueva">🗑️ Limpiar</button>
+                </div>
                 <select id="selectEjemplo" onchange="cargarEjemplo()">
-                    <option value="" selected>-- Selecciona un ejercicio --</option>
-                    <option value="pratt">1. Armadura Pratt (6 Nudos — Cargas Verticales)</option>
-                    <option value="warren_inclinada">2. Armadura Warren (Con Cargas Inclinadas Fx y Fy)</option>
-                    <option value="cantilever_pared">3. Voladizo Triángulo 3-4-5 con Rodillo Vertical</option>
-                    <option value="fink_techo">4. Armadura Tipo Fink (Ideal para Método de Secciones)</option>
-                    <option value="cero_fuerza">5. Armadura con Barras de Fuerza Cero Explícitas</option>
+                    <option value="">-- Selecciona un ejercicio --</option>
+                    <option value="truss_1" selected>1. Ejemplo de Truss 1 (18 Nudos • 0.70×0.70 m • 45°)</option>
+                    <option value="pratt">2. Armadura Pratt (6 Nudos — Cargas Verticales)</option>
+                    <option value="warren_inclinada">3. Armadura Warren (Con Cargas Inclinadas Fx y Fy)</option>
+                    <option value="cantilever_pared">4. Voladizo Triángulo 3-4-5 con Rodillo Vertical</option>
+                    <option value="fink_techo">5. Armadura Tipo Fink (7 Nudos — Método de Secciones)</option>
                 </select>
                 <div style="margin-top:8px;" class="row-2">
                     <div>
-                        <label>Unidad Fuerza:</label>
-                        <select id="uFuerza" onchange="actualizarTodo()">
-                            <option value="kN" selected>kN</option>
-                            <option value="N">N</option>
-                            <option value="lb">lb</option>
-                            <option value="kip">kip</option>
+                        <label>Unidad de Fuerza:</label>
+                        <select id="uFuerza" onchange="cambiarUnidadFuerza()">
+                            <option value="kN" selected>kN (Kilonewtons)</option>
+                            <option value="N">N (Newtons)</option>
+                            <option value="kgf">kgf (Kilogramo-fuerza)</option>
+                            <option value="tonf">tonf (Tonelada-fuerza)</option>
+                            <option value="lb">lb (Libras)</option>
+                            <option value="kip">kip (Kilolibras)</option>
                         </select>
                     </div>
                     <div>
-                        <label>Unidad Longitud:</label>
-                        <select id="uLong" onchange="actualizarTodo()">
-                            <option value="m" selected>m</option>
-                            <option value="ft">ft</option>
-                            <option value="cm">cm</option>
+                        <label>Unidad de Longitud:</label>
+                        <select id="uLong" onchange="cambiarUnidadLongitud()">
+                            <option value="m" selected>m (Metros)</option>
+                            <option value="cm">cm (Centímetros)</option>
+                            <option value="mm">mm (Milímetros)</option>
+                            <option value="ft">ft (Pies)</option>
+                            <option value="in">in (Pulgadas)</option>
                         </select>
                     </div>
                 </div>
+                <div class="unit-convert-bar">
+                    <input type="checkbox" id="chkConvertirUnidades" checked>
+                    <label for="chkConvertirUnidades" style="margin:0; cursor:pointer; font-size:11px;">
+                        Convertir automáticamente valores numéricos al cambiar unidad
+                    </label>
+                </div>
             </div>
 
+            <!-- HISTORIAL DE CERCHAS GUARDADAS -->
             <div class="card-box">
                 <div class="card-header">
-                    <span>📍 1. Coordenadas de Nodos (x, y)</span>
+                    <span>💾 Cerchas Guardadas</span>
+                    <button type="button" class="btn btn-add" onclick="guardarCerchaActual()">+ Guardar Actual</button>
+                </div>
+                <div id="listaHistorial" class="history-list"></div>
+            </div>
+
+            <!-- NAVEGACIÓN POR PESTAÑAS PARA EDICIÓN LIMPIA -->
+            <div class="side-tabs">
+                <button type="button" class="side-tab-btn active" onclick="cambiarSideTab('panelNodos', this)">📍 Nodos</button>
+                <button type="button" class="side-tab-btn" onclick="cambiarSideTab('panelApoyos', this)">🏗️ Apoyos</button>
+                <button type="button" class="side-tab-btn" onclick="cambiarSideTab('panelBarras', this)">📏 Barras</button>
+                <button type="button" class="side-tab-btn" onclick="cambiarSideTab('panelCargas', this)">⚡ Cargas</button>
+                <button type="button" class="side-tab-btn" onclick="cambiarSideTab('panelCorte', this)">✂️ Corte</button>
+            </div>
+
+            <!-- PANEL 1: NODOS -->
+            <div id="panelNodos" class="card-box side-panel">
+                <div class="card-header">
+                    <span>📍 Coordenadas de Nodos (<span class="lbl-ulong">m</span>)</span>
                     <button type="button" class="btn btn-add" onclick="agregarNodo('', 0, 0, true)">+ Nodo</button>
                 </div>
-                <div id="listaNodos"></div>
+                <div id="listaNodos" class="side-panel-scroll"></div>
             </div>
 
-            <div class="card-box">
+            <!-- PANEL 2: APOYOS -->
+            <div id="panelApoyos" class="card-box side-panel" style="display:none;">
                 <div class="card-header">
-                    <span>🏗️ 2. Apoyos Estructurales</span>
+                    <span>🏗️ Apoyos Estructurales</span>
                     <button type="button" class="btn btn-orange" onclick="agregarApoyo('', 'fijo', 0, true)">+ Apoyo</button>
                 </div>
-                <div id="listaApoyos"></div>
+                <div id="listaApoyos" class="side-panel-scroll"></div>
             </div>
 
-            <div class="card-box">
+            <!-- PANEL 3: BARRAS -->
+            <div id="panelBarras" class="card-box side-panel" style="display:none;">
                 <div class="card-header">
-                    <span>📏 3. Conectividad de Barras</span>
+                    <span>📏 Conectividad de Barras</span>
                     <button type="button" class="btn btn-add" onclick="agregarBarra('', '', '', true)">+ Barra</button>
                 </div>
-                <div id="listaBarras"></div>
+                <div class="sign-hint">También puedes hacer clic en <b>Nodo 1 → Nodo 2</b> directamente en la 1ª gráfica 2D.</div>
+                <div id="listaBarras" class="side-panel-scroll"></div>
             </div>
 
-            <div class="card-box">
+            <!-- PANEL 4: CARGAS -->
+            <div id="panelCargas" class="card-box side-panel" style="display:none;">
                 <div class="card-header">
-                    <span>⚡ 4. Cargas Externas en Nodos (Fx, Fy)</span>
-                    <button type="button" class="btn btn-orange" onclick="agregarCarga('', 0, -800, true)">+ Carga</button>
+                    <span>⚡ Cargas Externas (<span class="lbl-ufuerza">kN</span>)</span>
+                    <button type="button" class="btn btn-orange" onclick="agregarCarga('', 0, -10, true)">+ Carga</button>
                 </div>
                 <div class="sign-hint">
-                    <b>Signos:</b> <b>Fx &gt; 0</b> derecha, <b>Fx &lt; 0</b> izquierda; <b>Fy &gt; 0</b> arriba, <b>Fy &lt; 0</b> abajo (ej. <code>-800</code> = 800 hacia abajo).
+                    <b>Signos:</b> <b>Fx &gt; 0</b> derecha, <b>Fx &lt; 0</b> izquierda; <b>Fy &gt; 0</b> arriba, <b>Fy &lt; 0</b> abajo.
                 </div>
-                <div id="listaCargas"></div>
+                <div id="listaCargas" class="side-panel-scroll"></div>
             </div>
 
-            <div class="card-box">
+            <!-- PANEL 5: CORTE -->
+            <div id="panelCorte" class="card-box side-panel" style="display:none;">
                 <div class="card-header">
-                    <span>✂️ 5. Corte para Método de Secciones</span>
+                    <span>✂️ Corte (Método de Secciones)</span>
                     <button type="button" class="btn btn-del" onclick="limpiarCorte()">Limpiar 3</button>
                 </div>
-                <label>Elige 3 barras aquí o haz clic "tac, tac, tac" en la gráfica 2D:</label>
-                <div class="row-3" style="margin-top:5px;">
+                <label>Elige 3 barras o activa "Marcar Corte" en la 1ª gráfica 2D:</label>
+                <div class="row-3" style="margin-top:6px;">
                     <select id="secB1" onchange="actualizarTodo()"></select>
                     <select id="secB2" onchange="actualizarTodo()"></select>
                     <select id="secB3" onchange="actualizarTodo()"></select>
@@ -547,18 +695,27 @@
         <main class="main-content">
             <div id="avisoEstado" class="notice-err" style="display:none;"></div>
 
-            <div class="dual-viewers">
+            <!-- VISORES GRANDES APILADOS (1: 2D INTERACTIVO, 2: 3D, 3: 2D MAPA SOLO DE FUERZAS) -->
+            <div class="stacked-viewers">
+                <!-- 1. VISOR 2D INTERACTIVO -->
                 <div class="viewer-card">
                     <div class="viewer-top">
-                        <span>📐 Diagrama Interactivo 2D</span>
-                        <small>Azul: Tracción • Naranja: Compresión</small>
+                        <span>📐 1. Diagrama Interactivo 2D (Geometría, Nodos y Cargas)</span>
+                        <small>Azul: Tracción (T) • Naranja: Compresión (C) • Gris: Fuerza Cero (0)</small>
                     </div>
                     <div class="mode-2d-bar">
-                        <div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                             <button type="button" id="btnModoConectar" class="mode-btn active" onclick="setModo2D('conectar')">🔗 Conectar Barras (2 Nodos)</button>
                             <button type="button" id="btnModoCorte" class="mode-btn" onclick="setModo2D('corte')">✂️ Marcar Corte (3 Barras)</button>
+                            <span style="color:#9B7BB8;">|</span>
+                            <button type="button" id="btnEtiqFull" class="mode-btn" onclick="setNivelEtiquetas('full')">🏷️ ID + Fuerza</button>
+                            <button type="button" id="btnEtiqId" class="mode-btn active" onclick="setNivelEtiquetas('id')">🔖 Solo ID Barras</button>
+                            <button type="button" id="btnEtiqClean" class="mode-btn" onclick="setNivelEtiquetas('clean')">✨ Vista Limpia</button>
                         </div>
-                        <span id="estado2D" style="color:var(--uti-purple-dark); font-weight:700;">Clic en Nodo 1 y luego Nodo 2</span>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <span id="estado2D" style="color:var(--uti-purple-dark); font-weight:700;">Clic en Nodo 1 y luego Nodo 2</span>
+                            <button type="button" class="mode-btn" onclick="dibujar2D(ultimoModelo, ultimoResultado)" title="Recentrar gráfica 2D">🎯 Centrar 2D</button>
+                        </div>
                     </div>
                     <div class="legend-bar">
                         <span>▲ Morado = Apoyo Fijo (Rx, Ry)</span>
@@ -568,21 +725,45 @@
                     <canvas id="canvas2D"></canvas>
                 </div>
 
+                <!-- 2. VISOR 3D INTERACTIVO DEL MISMO TAMAÑO -->
                 <div class="viewer-card">
                     <div class="viewer-top">
-                        <span>🧊 Modelo Estructural 3D Interactivo</span>
-                        <small>Clic izquierdo: Rotar 360° • Rueda: Zoom</small>
+                        <span>🧊 2. Modelo Estructural 3D Interactivo (360° Centrado Automáticamente)</span>
+                        <small>Clic izquierdo: Rotar 360° • Clic derecho: Desplazar • Rueda: Zoom</small>
                     </div>
                     <div class="legend-bar">
                         <span>🟪 Bloque Piramidal Morado = Apoyo Fijo</span>
                         <span>🟧 Prisma Naranja + Cilindros = Rodillo</span>
+                        <span>🔵 Azul = Tracción • 🟠 Naranja = Compresión</span>
                     </div>
                     <div id="container3D">
                         <div class="cam-bar">
-                            <button type="button" class="cam-btn" onclick="resetCamara3D()">🎯 Vista</button>
-                            <button type="button" class="cam-btn" onclick="vistaFrontal3D()">👁️ Frontal</button>
+                            <button type="button" class="cam-btn" onclick="encuadrarCamara3D('isometrica')">🎯 Centrar Isométrica</button>
+                            <button type="button" class="cam-btn" onclick="encuadrarCamara3D('frontal')">👁️ Vista Frontal Centrada</button>
                         </div>
                     </div>
+                </div>
+
+                <!-- 3. TERCERA GRÁFICA: MAPA LIMPIO SOLO CON MAGNITUD DE FUERZAS POR BARRA -->
+                <div class="viewer-card">
+                    <div class="viewer-top">
+                        <span>📊 3. Diagrama de Fuerzas Axiales por Barra (Solo Valores Calculados)</span>
+                        <small>Azul: Tracción • Naranja: Compresión • Gris: 0.000</small>
+                    </div>
+                    <div class="mode-2d-bar">
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span style="font-weight:700; color:var(--uti-purple-dark);">Etiqueta en centro de barra:</span>
+                            <button type="button" id="btnFuerzaSoloNum" class="mode-btn active" onclick="setMostrarUnidadEnMapa3(false)">🔢 Solo Valor (ej. 12.810)</button>
+                            <button type="button" id="btnFuerzaConUni" class="mode-btn" onclick="setMostrarUnidadEnMapa3(true)">📏 Valor + Unidad (ej. 12.810 kN)</button>
+                        </div>
+                        <button type="button" class="mode-btn" onclick="dibujarGraficaFuerzas2D(ultimoModelo, ultimoResultado)">🎯 Centrar Mapa</button>
+                    </div>
+                    <div class="legend-bar">
+                        <span>🔵 Barra Azul = Tracción (Valor Positivo)</span>
+                        <span>🟠 Barra Naranja = Compresión (Valor en Compresión)</span>
+                        <span>⚪ Barra Gris = Fuerza Cero (0.000)</span>
+                    </div>
+                    <canvas id="canvasFuerzas2D"></canvas>
                 </div>
             </div>
 
@@ -607,7 +788,7 @@
                     <div class="sub-toolbar">
                         <div>
                             <label style="display:inline; margin-right:6px;">Inspeccionar Nudo:</label>
-                            <select id="filtroNudo" style="width:auto; min-width:190px;" onchange="actualizarTodo()">
+                            <select id="filtroNudo" style="width:auto; min-width:210px;" onchange="actualizarTodo()">
                                 <option value="TODOS">Todos los Nudos (Vista Completa)</option>
                             </select>
                         </div>
@@ -621,7 +802,7 @@
                     <div class="sub-toolbar">
                         <div>
                             <label style="display:inline; margin-right:6px;">Lado de análisis tras el corte:</label>
-                            <select id="ladoSeccion" style="width:auto; min-width:210px;" onchange="actualizarTodo()">
+                            <select id="ladoSeccion" style="width:auto; min-width:220px;" onchange="actualizarTodo()">
                                 <option value="izq" selected>Lado Izquierdo / Subestructura 1</option>
                                 <option value="der">Lado Derecho / Subestructura 2</option>
                             </select>
@@ -640,7 +821,81 @@
 </div>
 
 <script>
+    // Factores de conversión base (respecto a N y m)
+    const FACTORES_FUERZA_A_N = {
+        N: 1,
+        kN: 1000,
+        kgf: 9.80665,
+        tonf: 9806.65,
+        lb: 4.448221615,
+        kip: 4448.221615
+    };
+
+    const FACTORES_LONG_A_M = {
+        m: 1,
+        cm: 0.01,
+        mm: 0.001,
+        ft: 0.3048,
+        in: 0.0254
+    };
+
+    let unidadFuerzaActual = 'kN';
+    let unidadLongActual = 'm';
+
+    // EJEMPLOS PREDEFINIDOS (CON "EJEMPLO DE TRUSS 1" DE LA IMAGEN COMO PRIMERO)
     const EJEMPLOS = {
+        truss_1: {
+            uFuerza: 'kN', uLong: 'm',
+            // 8 paneles de 0.70 m en X (0.00 a 5.60 m), altura 0.70 m (ángulos de 45°)
+            // Cordón inferior: N1..N9 (y=0), Cordón superior: N10..N18 (y=0.70)
+            nodos: [
+                { id: 'N1', x: 0.00, y: 0.00 }, { id: 'N2', x: 0.70, y: 0.00 }, { id: 'N3', x: 1.40, y: 0.00 },
+                { id: 'N4', x: 2.10, y: 0.00 }, { id: 'N5', x: 2.80, y: 0.00 }, { id: 'N6', x: 3.50, y: 0.00 },
+                { id: 'N7', x: 4.20, y: 0.00 }, { id: 'N8', x: 4.90, y: 0.00 }, { id: 'N9', x: 5.60, y: 0.00 },
+                { id: 'N10', x: 0.00, y: 0.70 }, { id: 'N11', x: 0.70, y: 0.70 }, { id: 'N12', x: 1.40, y: 0.70 },
+                { id: 'N13', x: 2.10, y: 0.70 }, { id: 'N14', x: 2.80, y: 0.70 }, { id: 'N15', x: 3.50, y: 0.70 },
+                { id: 'N16', x: 4.20, y: 0.70 }, { id: 'N17', x: 4.90, y: 0.70 }, { id: 'N18', x: 5.60, y: 0.70 }
+            ],
+            apoyos: [
+                { nodo: 'N1', tipo: 'fijo', ang: 0 },
+                { nodo: 'N9', tipo: 'rodillo_y', ang: 0 }
+            ],
+            barras: [
+                // Cordón inferior (8 barras)
+                { id: 'B1', n1: 'N1', n2: 'N2' }, { id: 'B2', n1: 'N2', n2: 'N3' },
+                { id: 'B3', n1: 'N3', n2: 'N4' }, { id: 'B4', n1: 'N4', n2: 'N5' },
+                { id: 'B5', n1: 'N5', n2: 'N6' }, { id: 'B6', n1: 'N6', n2: 'N7' },
+                { id: 'B7', n1: 'N7', n2: 'N8' }, { id: 'B8', n1: 'N8', n2: 'N9' },
+                // Cordón superior (8 barras)
+                { id: 'B9', n1: 'N10', n2: 'N11' }, { id: 'B10', n1: 'N11', n2: 'N12' },
+                { id: 'B11', n1: 'N12', n2: 'N13' }, { id: 'B12', n1: 'N13', n2: 'N14' },
+                { id: 'B13', n1: 'N14', n2: 'N15' }, { id: 'B14', n1: 'N15', n2: 'N16' },
+                { id: 'B15', n1: 'N16', n2: 'N17' }, { id: 'B16', n1: 'N17', n2: 'N18' },
+                // Montantes verticales (9 barras)
+                { id: 'B17', n1: 'N1', n2: 'N10' }, { id: 'B18', n1: 'N2', n2: 'N11' },
+                { id: 'B19', n1: 'N3', n2: 'N12' }, { id: 'B20', n1: 'N4', n2: 'N13' },
+                { id: 'B21', n1: 'N5', n2: 'N14' }, { id: 'B22', n1: 'N6', n2: 'N15' },
+                { id: 'B23', n1: 'N7', n2: 'N16' }, { id: 'B24', n1: 'N8', n2: 'N17' },
+                { id: 'B25', n1: 'N9', n2: 'N18' },
+                // Diagonales simétricas hacia el centro N5 (8 barras a 45°)
+                { id: 'B26', n1: 'N10', n2: 'N2' }, { id: 'B27', n1: 'N11', n2: 'N3' },
+                { id: 'B28', n1: 'N12', n2: 'N4' }, { id: 'B29', n1: 'N13', n2: 'N5' },
+                { id: 'B30', n1: 'N5', n2: 'N15' }, { id: 'B31', n1: 'N6', n2: 'N16' },
+                { id: 'B32', n1: 'N7', n2: 'N17' }, { id: 'B33', n1: 'N8', n2: 'N18' }
+            ],
+            cargas: [
+                { nodo: 'N10', fx: 0, fy: -2.135 },
+                { nodo: 'N11', fx: 0, fy: -4.270 },
+                { nodo: 'N12', fx: 0, fy: -4.270 },
+                { nodo: 'N13', fx: 0, fy: -4.270 },
+                { nodo: 'N14', fx: 0, fy: -4.270 },
+                { nodo: 'N15', fx: 0, fy: -4.270 },
+                { nodo: 'N16', fx: 0, fy: -4.270 },
+                { nodo: 'N17', fx: 0, fy: -4.270 },
+                { nodo: 'N18', fx: 0, fy: -2.135 }
+            ],
+            corte: ['B12', 'B29', 'B4']
+        },
         pratt: {
             uFuerza: 'kN', uLong: 'm',
             nodos: [
@@ -701,37 +956,88 @@
             ],
             cargas: [{ nodo: 'E', fx: 0, fy: -6 }, { nodo: 'F', fx: 0, fy: -12 }, { nodo: 'G', fx: 0, fy: -6 }],
             corte: ['B5', 'B9', 'B2']
-        },
-        cero_fuerza: {
-            uFuerza: 'kN', uLong: 'm',
-            nodos: [
-                { id: 'A', x: 0, y: 0 }, { id: 'B', x: 3, y: 0 }, { id: 'C', x: 6, y: 0 },
-                { id: 'D', x: 3, y: 3 }, { id: 'E', x: 6, y: 3 }
-            ],
-            apoyos: [{ nodo: 'A', tipo: 'fijo', ang: 0 }, { nodo: 'C', tipo: 'rodillo_y', ang: 0 }],
-            barras: [
-                { id: 'B1', n1: 'A', n2: 'B' }, { id: 'B2', n1: 'B', n2: 'C' }, { id: 'B3', n1: 'A', n2: 'D' },
-                { id: 'B4', n1: 'D', n2: 'B' }, { id: 'B5', n1: 'D', n2: 'C' }, { id: 'B6', n1: 'D', n2: 'E' },
-                { id: 'B7', n1: 'E', n2: 'C' }
-            ],
-            cargas: [{ nodo: 'D', fx: 0, fy: -20 }],
-            corte: ['B3', 'B4', 'B1']
         }
     };
 
     let modo2D = 'conectar';
+    let nivelEtiquetas = 'id'; // 'full' | 'id' | 'clean'
+    let mostrarUnidadEnMapa3 = false;
     let nodoSeleccionado2D = null;
     let cursorCorte = 0;
     let ultimoMapa2D = null;
     let ultimoModelo = null;
     let ultimoResultado = null;
 
-    let scene, camera, renderer, controls, trussGroup;
+    let scene, camera, renderer, controls, trussGroup, gridHelper;
     let is3DReady = false;
+    let historialGuardado = [];
 
     function fmtDir(val, posTxt, negTxt) {
         if (Math.abs(val) < 1e-8) return '0';
-        return val > 0 ? `${Math.abs(val).toFixed(2)} (${posTxt})` : `${Math.abs(val).toFixed(2)} (${negTxt})`;
+        return val > 0 ? `${Math.abs(val).toFixed(3)} (${posTxt})` : `${Math.abs(val).toFixed(3)} (${negTxt})`;
+    }
+
+    function actualizarEtiquetasUnidadesUI() {
+        const uf = document.getElementById('uFuerza').value;
+        const ul = document.getElementById('uLong').value;
+        document.querySelectorAll('.lbl-ufuerza').forEach(el => el.textContent = uf);
+        document.querySelectorAll('.lbl-ulong').forEach(el => el.textContent = ul);
+    }
+
+    function cambiarUnidadFuerza() {
+        const nuevaU = document.getElementById('uFuerza').value;
+        const convertir = document.getElementById('chkConvertirUnidades').checked;
+        if (convertir && unidadFuerzaActual !== nuevaU) {
+            const factor = FACTORES_FUERZA_A_N[unidadFuerzaActual] / FACTORES_FUERZA_A_N[nuevaU];
+            document.querySelectorAll('.c-fx, .c-fy').forEach(inp => {
+                const v = parseFloat(inp.value);
+                if (!isNaN(v) && v !== 0) {
+                    inp.value = Number((v * factor).toPrecision(7));
+                }
+            });
+        }
+        unidadFuerzaActual = nuevaU;
+        actualizarEtiquetasUnidadesUI();
+        actualizarTodo();
+    }
+
+    function cambiarUnidadLongitud() {
+        const nuevaU = document.getElementById('uLong').value;
+        const convertir = document.getElementById('chkConvertirUnidades').checked;
+        if (convertir && unidadLongActual !== nuevaU) {
+            const factor = FACTORES_LONG_A_M[unidadLongActual] / FACTORES_LONG_A_M[nuevaU];
+            document.querySelectorAll('.n-x, .n-y').forEach(inp => {
+                const v = parseFloat(inp.value);
+                if (!isNaN(v) && v !== 0) {
+                    inp.value = Number((v * factor).toPrecision(7));
+                }
+            });
+        }
+        unidadLongActual = nuevaU;
+        actualizarEtiquetasUnidadesUI();
+        actualizarTodo();
+    }
+
+    function cambiarSideTab(panelId, btn) {
+        document.querySelectorAll('.side-panel').forEach(p => p.style.display = 'none');
+        document.getElementById(panelId).style.display = 'block';
+        document.querySelectorAll('.side-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function setNivelEtiquetas(nivel) {
+        nivelEtiquetas = nivel;
+        document.getElementById('btnEtiqFull').classList.toggle('active', nivel === 'full');
+        document.getElementById('btnEtiqId').classList.toggle('active', nivel === 'id');
+        document.getElementById('btnEtiqClean').classList.toggle('active', nivel === 'clean');
+        if (ultimoModelo) dibujar2D(ultimoModelo, ultimoResultado);
+    }
+
+    function setMostrarUnidadEnMapa3(flag) {
+        mostrarUnidadEnMapa3 = flag;
+        document.getElementById('btnFuerzaSoloNum').classList.toggle('active', !flag);
+        document.getElementById('btnFuerzaConUni').classList.toggle('active', flag);
+        if (ultimoModelo) dibujarGraficaFuerzas2D(ultimoModelo, ultimoResultado);
     }
 
     function setModo2D(nuevoModo) {
@@ -753,6 +1059,107 @@
         });
         document.getElementById('estado2D').textContent = 'Corte limpio — Elige 3 barras';
         actualizarTodo();
+    }
+
+    function limpiarTodoModelo() {
+        document.getElementById('selectEjemplo').value = '';
+        document.getElementById('listaNodos').innerHTML = '';
+        document.getElementById('listaApoyos').innerHTML = '';
+        document.getElementById('listaBarras').innerHTML = '';
+        document.getElementById('listaCargas').innerHTML = '';
+        actualizarSelectores(['', '', ''], true);
+    }
+
+    // SISTEMA DE GUARDADO LOCAL
+    function cargarHistorialDesdeStorage() {
+        try {
+            const raw = localStorage.getItem('uti_armaduras_guardadas');
+            historialGuardado = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+            historialGuardado = [];
+        }
+        renderizarHistorial();
+    }
+
+    function guardarCerchaActual() {
+        const m = leerModelo();
+        if (m.nodos.length === 0) return;
+
+        const sugerido = `Armadura ${m.nodos.length}N-${m.barras.length}B (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+        const nombre = prompt('Nombre para guardar esta armadura:', sugerido);
+        if (!nombre) return;
+
+        const registro = {
+            id: Date.now(),
+            nombre: nombre.trim(),
+            fecha: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            uFuerza: m.uFuerza,
+            uLong: m.uLong,
+            nodos: m.nodos.map(n => ({ id: n.id, x: n.x, y: n.y })),
+            apoyos: m.apoyos,
+            barras: m.barras.map(b => ({ id: b.id, n1: b.n1, n2: b.n2 })),
+            cargas: m.nodos.filter(n => n.fx !== 0 || n.fy !== 0).map(n => ({ nodo: n.id, fx: n.fx, fy: n.fy })),
+            corte: m.corteIds
+        };
+
+        historialGuardado.unshift(registro);
+        if (historialGuardado.length > 20) historialGuardado.pop();
+
+        try {
+            localStorage.setItem('uti_armaduras_guardadas', JSON.stringify(historialGuardado));
+        } catch (e) {}
+        renderizarHistorial();
+    }
+
+    function cargarDesdeHistorial(id) {
+        const item = historialGuardado.find(x => x.id === id);
+        if (!item) return;
+
+        document.getElementById('selectEjemplo').value = '';
+        document.getElementById('listaNodos').innerHTML = '';
+        document.getElementById('listaApoyos').innerHTML = '';
+        document.getElementById('listaBarras').innerHTML = '';
+        document.getElementById('listaCargas').innerHTML = '';
+
+        document.getElementById('uFuerza').value = item.uFuerza || 'kN';
+        document.getElementById('uLong').value = item.uLong || 'm';
+        unidadFuerzaActual = document.getElementById('uFuerza').value;
+        unidadLongActual = document.getElementById('uLong').value;
+        actualizarEtiquetasUnidadesUI();
+
+        item.nodos.forEach(n => agregarNodo(n.id, n.x, n.y, false));
+        item.apoyos.forEach(a => agregarApoyo(a.nodo, a.tipo, a.ang, false));
+        item.barras.forEach(b => agregarBarra(b.id, b.n1, b.n2, false));
+        item.cargas.forEach(c => agregarCarga(c.nodo, c.fx, c.fy, false));
+
+        actualizarSelectores(item.corte || ['', '', ''], true);
+    }
+
+    function eliminarDeHistorial(id, evt) {
+        evt.stopPropagation();
+        historialGuardado = historialGuardado.filter(x => x.id !== id);
+        try {
+            localStorage.setItem('uti_armaduras_guardadas', JSON.stringify(historialGuardado));
+        } catch (e) {}
+        renderizarHistorial();
+    }
+
+    function renderizarHistorial() {
+        const cont = document.getElementById('listaHistorial');
+        if (!cont) return;
+        if (historialGuardado.length === 0) {
+            cont.innerHTML = `<div class="empty-msg">Sin cerchas guardadas aún. Usa "+ Guardar Actual".</div>`;
+            return;
+        }
+        cont.innerHTML = historialGuardado.map(h => `
+            <div class="history-item" onclick="cargarDesdeHistorial(${h.id})">
+                <div style="min-width:0;">
+                    <div style="font-size:11.5px; font-weight:800; color:var(--uti-purple-dark); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.nombre}</div>
+                    <div style="font-size:10px; color:var(--text-muted);">${h.fecha} • ${h.nodos.length} Nodos, ${h.barras.length} Barras</div>
+                </div>
+                <button type="button" class="btn btn-del" onclick="eliminarDeHistorial(${h.id}, event)">✕</button>
+            </div>
+        `).join('');
     }
 
     function cambiarTab(id, btn) {
@@ -791,14 +1198,14 @@
 
     function agregarNodo(id = '', x = 0, y = 0, refrescar = false) {
         const cont = document.getElementById('listaNodos');
-        const nombre = id || String.fromCharCode(65 + cont.querySelectorAll('.item-row').length);
+        const nombre = id || `N${cont.querySelectorAll('.item-row').length + 1}`;
         const div = document.createElement('div');
         div.className = 'item-row';
         div.innerHTML = `
             <div class="row-3">
                 <div><label>ID</label><input type="text" class="n-id" value="${nombre}" onchange="actualizarSelectores(null, true)"></div>
-                <div><label>X</label><input type="number" step="0.1" class="n-x" value="${x}" onchange="actualizarTodo()"></div>
-                <div><label>Y</label><input type="number" step="0.1" class="n-y" value="${y}" onchange="actualizarTodo()"></div>
+                <div><label>X</label><input type="number" step="any" class="n-x" value="${x}" onchange="actualizarTodo()"></div>
+                <div><label>Y</label><input type="number" step="any" class="n-y" value="${y}" onchange="actualizarTodo()"></div>
             </div>
             <div style="text-align:right; margin-top:4px;">
                 <button type="button" class="btn btn-del" onclick="this.closest('.item-row').remove(); actualizarSelectores(null, true);">✕</button>
@@ -856,15 +1263,15 @@
         if (refrescar) actualizarSelectores(null, true);
     }
 
-    function agregarCarga(nodo = '', fx = 0, fy = -800, refrescar = false) {
+    function agregarCarga(nodo = '', fx = 0, fy = -10, refrescar = false) {
         const cont = document.getElementById('listaCargas');
         const div = document.createElement('div');
         div.className = 'item-row orange-accent';
         div.innerHTML = `
             <div class="row-3">
                 <div><label>Nodo</label><select class="c-nodo sel-nodo" data-val="${nodo}" onchange="this.dataset.val=this.value; actualizarTodo();"></select></div>
-                <div><label>Fx (+Der / -Izq)</label><input type="number" step="10" class="c-fx" value="${fx}" onchange="actualizarTodo()"></div>
-                <div><label>Fy (+Arr / -Aba)</label><input type="number" step="10" class="c-fy" value="${fy}" onchange="actualizarTodo()"></div>
+                <div><label>Fx (+Der / -Izq)</label><input type="number" step="any" class="c-fx" value="${fx}" onchange="actualizarTodo()"></div>
+                <div><label>Fy (+Arr / -Aba)</label><input type="number" step="any" class="c-fy" value="${fy}" onchange="actualizarTodo()"></div>
             </div>
             <div style="text-align:right; margin-top:4px;">
                 <button type="button" class="btn btn-del" onclick="this.closest('.item-row').remove(); actualizarMensajesVacios(); actualizarTodo();">✕</button>
@@ -924,11 +1331,20 @@
         const ej = EJEMPLOS[key];
         document.getElementById('uFuerza').value = ej.uFuerza;
         document.getElementById('uLong').value = ej.uLong;
+        unidadFuerzaActual = ej.uFuerza;
+        unidadLongActual = ej.uLong;
+        actualizarEtiquetasUnidadesUI();
 
         ej.nodos.forEach(n => agregarNodo(n.id, n.x, n.y, false));
         ej.apoyos.forEach(a => agregarApoyo(a.nodo, a.tipo, a.ang, false));
         ej.barras.forEach(b => agregarBarra(b.id, b.n1, b.n2, false));
         ej.cargas.forEach(c => agregarCarga(c.nodo, c.fx, c.fy, false));
+
+        if (ej.barras.length > 14) {
+            setNivelEtiquetas('id');
+        } else {
+            setNivelEtiquetas('full');
+        }
 
         actualizarSelectores(ej.corte, true);
     }
@@ -1110,21 +1526,21 @@
         m.nodos.forEach(n => {
             if (Math.abs(n.fx) > 1e-9) {
                 sumFxGlobal += n.fx;
-                eqFxGlobal.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(2)} (${n.id})`);
+                eqFxGlobal.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(3)} (${n.id})`);
             }
             if (Math.abs(n.fy) > 1e-9) {
                 sumFyGlobal += n.fy;
-                eqFyGlobal.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(2)} (${n.id})`);
+                eqFyGlobal.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(3)} (${n.id})`);
                 const mz = n.x * n.fy;
                 if (Math.abs(mz) > 1e-9) {
                     sumMGlobal += mz;
-                    eqMGlobal.push(`(${n.fy.toFixed(2)})·(${n.x.toFixed(2)})`);
+                    eqMGlobal.push(`(${n.fy.toFixed(3)})·(${n.x.toFixed(2)})`);
                 }
             }
             if (Math.abs(n.fx) > 1e-9 && Math.abs(n.y) > 1e-9) {
                 const mz = -n.y * n.fx;
                 sumMGlobal += mz;
-                eqMGlobal.push(`-(${n.fx.toFixed(2)})·(${n.y.toFixed(2)})`);
+                eqMGlobal.push(`-(${n.fx.toFixed(3)})·(${n.y.toFixed(2)})`);
             }
         });
 
@@ -1132,16 +1548,16 @@
             const n = m.mapNodos[re.nodo];
             if (Math.abs(re.rx) > 1e-9) {
                 sumFxGlobal += re.rx;
-                eqFxGlobal.push(`${re.label}(${re.rx.toFixed(2)})`);
+                eqFxGlobal.push(`${re.label}(${re.rx.toFixed(3)})`);
             }
             if (Math.abs(re.ry) > 1e-9) {
                 sumFyGlobal += re.ry;
-                eqFyGlobal.push(`${re.label}(${re.ry.toFixed(2)})`);
+                eqFyGlobal.push(`${re.label}(${re.ry.toFixed(3)})`);
             }
             const mzR = n.x * re.ry - n.y * re.rx;
             if (Math.abs(mzR) > 1e-9) {
                 sumMGlobal += mzR;
-                eqMGlobal.push(`M_${re.label}(${mzR.toFixed(2)})`);
+                eqMGlobal.push(`M_${re.label}(${mzR.toFixed(3)})`);
             }
         });
 
@@ -1153,7 +1569,7 @@
             const detalleBarras = [];
 
             if (Math.abs(n.fx) > 1e-9) {
-                expX.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(2)} ${m.uFuerza}`);
+                expX.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(3)} ${m.uFuerza}`);
                 numX.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(3)}`);
                 vectoresDCL.push({
                     etiqueta: fmtDir(n.fx, 'Der', 'Izq') + ` ${m.uFuerza}`,
@@ -1162,7 +1578,7 @@
                 });
             }
             if (Math.abs(n.fy) > 1e-9) {
-                expY.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(2)} ${m.uFuerza}`);
+                expY.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(3)} ${m.uFuerza}`);
                 numY.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(3)}`);
                 vectoresDCL.push({
                     etiqueta: fmtDir(n.fy, 'Arr', 'Aba') + ` ${m.uFuerza}`,
@@ -1268,7 +1684,7 @@
     function analizarMetodoSecciones(m, fuerzasBarras, reacciones) {
         const unicas = [...new Set(m.corteIds)].filter(Boolean);
         if (unicas.length !== 3) {
-            return { valido: false, msg: 'Selecciona 3 barras distintas en el panel 5 o haciendo clic en la gráfica 2D.' };
+            return { valido: false, msg: 'Selecciona 3 barras distintas en la pestaña "Corte" o haciendo clic en la 1ª gráfica 2D.' };
         }
 
         const cortadas = unicas.map(id => fuerzasBarras.find(b => b.id === id)).filter(Boolean);
@@ -1310,15 +1726,15 @@
         nodosElegidos.forEach(n => {
             if (Math.abs(n.fx) > 1e-9) {
                 fxSec += n.fx;
-                terminosFx.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(2)} (F_${n.id}x)`);
+                terminosFx.push(`${n.fx >= 0 ? '+' : ''}${n.fx.toFixed(3)} (F_${n.id}x)`);
             }
             if (Math.abs(n.fy) > 1e-9) {
                 fySec += n.fy;
-                terminosFy.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(2)} (F_${n.id}y)`);
+                terminosFy.push(`${n.fy >= 0 ? '+' : ''}${n.fy.toFixed(3)} (F_${n.id}y)`);
                 const mz = n.x * n.fy;
                 if (Math.abs(mz) > 1e-9) {
                     mSec += mz;
-                    terminosM.push(`${mz >= 0 ? '+' : ''}${mz.toFixed(2)} (${n.id}y)`);
+                    terminosM.push(`${mz >= 0 ? '+' : ''}${mz.toFixed(3)} (${n.id}y)`);
                 }
             }
         });
@@ -1327,16 +1743,16 @@
             const n = m.mapNodos[r.nodo];
             if (Math.abs(r.rx) > 1e-9) {
                 fxSec += r.rx;
-                terminosFx.push(`${r.rx >= 0 ? '+' : ''}${r.rx.toFixed(2)} (${r.label})`);
+                terminosFx.push(`${r.rx >= 0 ? '+' : ''}${r.rx.toFixed(3)} (${r.label})`);
             }
             if (Math.abs(r.ry) > 1e-9) {
                 fySec += r.ry;
-                terminosFy.push(`${r.ry >= 0 ? '+' : ''}${r.ry.toFixed(2)} (${r.label})`);
+                terminosFy.push(`${r.ry >= 0 ? '+' : ''}${r.ry.toFixed(3)} (${r.label})`);
             }
             const mzR = n.x * r.ry - n.y * r.rx;
             if (Math.abs(mzR) > 1e-9) {
                 mSec += mzR;
-                terminosM.push(`${mzR >= 0 ? '+' : ''}${mzR.toFixed(2)} (${r.label})`);
+                terminosM.push(`${mzR >= 0 ? '+' : ''}${mzR.toFixed(3)} (${r.label})`);
             }
         });
 
@@ -1349,9 +1765,9 @@
             const mzB = dentro.x * fy - dentro.y * fx;
             mSec += mzB;
 
-            if (Math.abs(fx) > 1e-9) terminosFx.push(`${fx >= 0 ? '+' : ''}${fx.toFixed(2)} (${b.id}x)`);
-            if (Math.abs(fy) > 1e-9) terminosFy.push(`${fy >= 0 ? '+' : ''}${fy.toFixed(2)} (${b.id}y)`);
-            if (Math.abs(mzB) > 1e-9) terminosM.push(`${mzB >= 0 ? '+' : ''}${mzB.toFixed(2)} (${b.id})`);
+            if (Math.abs(fx) > 1e-9) terminosFx.push(`${fx >= 0 ? '+' : ''}${fx.toFixed(3)} (${b.id}x)`);
+            if (Math.abs(fy) > 1e-9) terminosFy.push(`${fy >= 0 ? '+' : ''}${fy.toFixed(3)} (${b.id}y)`);
+            if (Math.abs(mzB) > 1e-9) terminosM.push(`${mzB >= 0 ? '+' : ''}${mzB.toFixed(3)} (${b.id})`);
 
             return { ...b, nodoCorte: dentro.id, fx, fy, mzB };
         });
@@ -1371,22 +1787,18 @@
     }
 
     function obtenerAnguloApoyoCanvas(ap, n, centroide) {
-        // Orientación física respecto al centroide para que la base/pared quede hacia afuera
         const dxC = n.x - centroide.x;
         const dyC = n.y - centroide.y;
 
         if (ap.tipo === 'rodillo_x') {
-            // Rodillo vertical (restringe X): pared a la derecha si está a la derecha del centroide, o izquierda si está a la izquierda
             return dxC >= 0 ? -Math.PI / 2 : Math.PI / 2;
         }
         if (ap.tipo === 'rodillo_y') {
-            // Rodillo horizontal (restringe Y): piso abajo si está debajo del centroide, o techo arriba si está encima
             return dyC > 0.2 ? Math.PI : 0;
         }
         if (ap.tipo === 'rodillo_ang') {
             return -(ap.ang * Math.PI) / 180;
         }
-        // Apoyo fijo: si está claramente en pared lateral y arriba, o abajo
         if (Math.abs(dyC) < 0.1 && Math.abs(dxC) > 0.5) {
             return dxC > 0 ? -Math.PI / 2 : Math.PI / 2;
         }
@@ -1402,47 +1814,47 @@
         if (ap.tipo === 'fijo') {
             ctx.fillStyle = '#4B1C71';
             ctx.strokeStyle = '#2B0D44';
-            ctx.lineWidth = 1.8;
+            ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(0, 0);
-            ctx.lineTo(-12, 18);
-            ctx.lineTo(12, 18);
+            ctx.lineTo(-14, 21);
+            ctx.lineTo(14, 21);
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
 
             ctx.beginPath();
-            ctx.moveTo(-16, 18);
-            ctx.lineTo(16, 18);
+            ctx.moveTo(-18, 21);
+            ctx.lineTo(18, 21);
             ctx.stroke();
-            for (let x = -14; x <= 12; x += 5) {
+            for (let x = -16; x <= 14; x += 5) {
                 ctx.beginPath();
-                ctx.moveTo(x, 18);
-                ctx.lineTo(x - 4, 24);
+                ctx.moveTo(x, 21);
+                ctx.lineTo(x - 4, 27);
                 ctx.stroke();
             }
         } else {
             ctx.fillStyle = '#F37021';
             ctx.strokeStyle = '#9A3412';
-            ctx.lineWidth = 1.8;
+            ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(0, 0);
-            ctx.lineTo(-11, 15);
-            ctx.lineTo(11, 15);
+            ctx.lineTo(-12, 17);
+            ctx.lineTo(12, 17);
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = '#FFFFFF';
             ctx.beginPath();
-            ctx.arc(-6, 19.5, 3.8, 0, Math.PI * 2);
-            ctx.arc(6, 19.5, 3.8, 0, Math.PI * 2);
+            ctx.arc(-6.5, 22, 4.2, 0, Math.PI * 2);
+            ctx.arc(6.5, 22, 4.2, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
             ctx.beginPath();
-            ctx.moveTo(-15, 24);
-            ctx.lineTo(15, 24);
+            ctx.moveTo(-17, 27);
+            ctx.lineTo(17, 27);
             ctx.stroke();
         }
         ctx.restore();
@@ -1453,7 +1865,7 @@
         ctx.save();
         ctx.strokeStyle = color;
         ctx.fillStyle = color;
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2.8;
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
@@ -1461,29 +1873,61 @@
 
         ctx.beginPath();
         ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - 8 * Math.cos(ang - 0.38), y2 - 8 * Math.sin(ang - 0.38));
-        ctx.lineTo(x2 - 8 * Math.cos(ang + 0.38), y2 - 8 * Math.sin(ang + 0.38));
+        ctx.lineTo(x2 - 9 * Math.cos(ang - 0.38), y2 - 9 * Math.sin(ang - 0.38));
+        ctx.lineTo(x2 - 9 * Math.cos(ang + 0.38), y2 - 9 * Math.sin(ang + 0.38));
         ctx.closePath();
         ctx.fill();
         ctx.restore();
     }
 
+    function dibujarPillTexto2D(ctx, texto, cx, cy, borderColor = '#D6BFEB', textColor = '#200A33', fontSize = 10.5) {
+        ctx.save();
+        ctx.font = `bold ${fontSize}px Segoe UI`;
+        const w = ctx.measureText(texto).width + 10;
+        const h = fontSize + 6.5;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(texto, cx, cy);
+        ctx.restore();
+    }
+
     function dibujar2D(m, res) {
+        if (!m) return;
         const canvas = document.getElementById('canvas2D');
         const ctx = canvas.getContext('2d');
         const dpr = window.devicePixelRatio || 2;
         const rect = canvas.getBoundingClientRect();
-        const W = rect.width || 560;
-        const H = 320;
+        const W = Math.max(320, rect.width || canvas.parentElement.clientWidth || 900);
+        const H = 520;
 
         canvas.width = W * dpr;
         canvas.height = H * dpr;
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, W, H);
 
+        ctx.save();
+        ctx.strokeStyle = '#F3ECF9';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 36) {
+            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 36) {
+            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+        ctx.restore();
+
         if (m.nodos.length === 0) {
             ctx.fillStyle = '#5C4970';
-            ctx.font = 'bold 13px Segoe UI';
+            ctx.font = 'bold 14px Segoe UI';
             ctx.textAlign = 'center';
             ctx.fillText('Agrega nodos (+ Nodo) o selecciona un ejercicio para dibujar en 2D', W / 2, H / 2);
             ultimoMapa2D = null;
@@ -1494,10 +1938,10 @@
         const ys = m.nodos.map(n => n.y);
         const minX = Math.min(...xs), maxX = Math.max(...xs);
         const minY = Math.min(...ys), maxY = Math.max(...ys);
-        const spanX = Math.max(1, maxX - minX);
-        const spanY = Math.max(1, maxY - minY);
+        const spanX = Math.max(0.5, maxX - minX);
+        const spanY = Math.max(0.5, maxY - minY);
 
-        const pad = 76;
+        const pad = 95;
         const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
         const offsetX = (W - spanX * scale) / 2;
         const offsetY = (H - spanY * scale) / 2;
@@ -1520,20 +1964,22 @@
 
             ctx.save();
             ctx.strokeStyle = esCortada ? '#4B1C71' : col;
-            ctx.lineWidth = esCortada ? 5 : 3.2;
-            if (esCortada) ctx.setLineDash([7, 4]);
+            ctx.lineWidth = esCortada ? 5.5 : 3.8;
+            ctx.lineCap = 'round';
+            if (esCortada) ctx.setLineDash([8, 5]);
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
             ctx.stroke();
             ctx.restore();
 
-            ctx.fillStyle = '#200A33';
-            ctx.font = 'bold 10.5px Segoe UI';
-            ctx.textAlign = 'center';
-            const marca = esCortada ? ` [${idxCorte + 1}]` : '';
-            const tag = (res && res.valido) ? `${b.id}${marca}: ${b.fuerza.toFixed(1)}` : `${b.id}${marca}`;
-            ctx.fillText(tag, (x1 + x2) / 2, (y1 + y2) / 2 - 6);
+            if (nivelEtiquetas !== 'clean') {
+                const marca = esCortada ? ` [${idxCorte + 1}]` : '';
+                const tag = (nivelEtiquetas === 'full' && res && res.valido)
+                    ? `${b.id}${marca}: ${Math.abs(b.fuerza).toFixed(2)}`
+                    : `${b.id}${marca}`;
+                dibujarPillTexto2D(ctx, tag, (x1 + x2) / 2, (y1 + y2) / 2, col, '#200A33', 10);
+            }
         });
 
         m.apoyos.forEach(ap => {
@@ -1545,19 +1991,23 @@
             const px = toX(n.x), py = toY(n.y);
             if (Math.abs(n.fy) > 1e-9) {
                 const dirCanvasY = n.fy < 0 ? 1 : -1;
-                dibujarFlecha2D(ctx, px, py - dirCanvasY * 42, px, py - dirCanvasY * 9, '#DC2626');
-                ctx.fillStyle = '#B91C1C';
-                ctx.font = 'bold 11px Segoe UI';
-                ctx.textAlign = 'left';
-                ctx.fillText(fmtDir(n.fy, '↑', '↓') + ` ${m.uFuerza}`, px + 10, py - dirCanvasY * 28);
+                dibujarFlecha2D(ctx, px, py - dirCanvasY * 48, px, py - dirCanvasY * 10, '#DC2626');
+                if (nivelEtiquetas !== 'clean') {
+                    ctx.fillStyle = '#B91C1C';
+                    ctx.font = 'bold 10.5px Segoe UI';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`${Math.abs(n.fy).toFixed(3)} ${m.uFuerza}`, px, py - dirCanvasY * 55);
+                }
             }
             if (Math.abs(n.fx) > 1e-9) {
                 const dirCanvasX = n.fx > 0 ? 1 : -1;
-                dibujarFlecha2D(ctx, px - dirCanvasX * 42, py, px - dirCanvasX * 9, py, '#DC2626');
-                ctx.fillStyle = '#B91C1C';
-                ctx.font = 'bold 11px Segoe UI';
-                ctx.textAlign = 'center';
-                ctx.fillText(fmtDir(n.fx, '→', '←') + ` ${m.uFuerza}`, px - dirCanvasX * 26, py - 10);
+                dibujarFlecha2D(ctx, px - dirCanvasX * 48, py, px - dirCanvasX * 10, py, '#DC2626');
+                if (nivelEtiquetas !== 'clean') {
+                    ctx.fillStyle = '#B91C1C';
+                    ctx.font = 'bold 10.5px Segoe UI';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(fmtDir(n.fx, '→', '←') + ` ${m.uFuerza}`, px - dirCanvasX * 30, py - 11);
+                }
             }
         });
 
@@ -1566,25 +2016,142 @@
             const seleccionado = (nodoSeleccionado2D === n.id);
             ctx.fillStyle = seleccionado ? '#F37021' : '#FFFFFF';
             ctx.strokeStyle = seleccionado ? '#2B0D44' : '#4B1C71';
-            ctx.lineWidth = seleccionado ? 3.5 : 2.5;
+            ctx.lineWidth = seleccionado ? 3.8 : 2.8;
             ctx.beginPath();
-            ctx.arc(px, py, seleccionado ? 8 : 6, 0, Math.PI * 2);
+            ctx.arc(px, py, seleccionado ? 8.5 : 6, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = '#2B0D44';
-            ctx.font = 'bold 12px Segoe UI';
+            ctx.font = 'bold 11.5px Segoe UI';
             ctx.textAlign = 'center';
-            ctx.fillText(`${n.id} (${n.x},${n.y})`, px, py - 12);
+            const esSuperior = n.y > m.centroide.y;
+            const offsetLabelY = esSuperior ? -12 : 19;
+            const labelNodo = (nivelEtiquetas === 'full' && m.nodos.length <= 10) ? `${n.id} (${n.x},${n.y})` : n.id;
+            ctx.fillText(labelNodo, px, py + offsetLabelY);
         });
+    }
+
+    // TERCERA GRÁFICA: MAPA LIMPIO SOLO CON MAGNITUD DE FUERZA EN EL CENTRO DE CADA BARRA
+    function dibujarGraficaFuerzas2D(m, res) {
+        if (!m) return;
+        const canvas = document.getElementById('canvasFuerzas2D');
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 2;
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(320, rect.width || canvas.parentElement.clientWidth || 900);
+        const H = 520;
+
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        // Fondo limpio con cuadrícula suave
+        ctx.save();
+        ctx.strokeStyle = '#F3ECF9';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 36) {
+            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 36) {
+            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+        ctx.restore();
+
+        if (m.nodos.length === 0) {
+            ctx.fillStyle = '#5C4970';
+            ctx.font = 'bold 14px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Calcula o selecciona una armadura para visualizar el mapa limpio de fuerzas', W / 2, H / 2);
+            return;
+        }
+
+        const xs = m.nodos.map(n => n.x);
+        const ys = m.nodos.map(n => n.y);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+        const spanX = Math.max(0.5, maxX - minX);
+        const spanY = Math.max(0.5, maxY - minY);
+
+        const pad = 85;
+        const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+        const offsetX = (W - spanX * scale) / 2;
+        const offsetY = (H - spanY * scale) / 2;
+
+        const toX = (x) => offsetX + (x - minX) * scale;
+        const toY = (y) => H - (offsetY + (y - minY) * scale);
+
+        const listaB = (res && res.valido) ? res.fuerzasBarras : m.barras.map(b => ({ ...b, fuerza: 0 }));
+
+        // 1. Dibujar barras con grosor destacado y color según Tracción/Compresión/Cero
+        listaB.forEach(b => {
+            const n1 = m.mapNodos[b.n1], n2 = m.mapNodos[b.n2];
+            const x1 = toX(n1.x), y1 = toY(n1.y), x2 = toX(n2.x), y2 = toY(n2.y);
+
+            let col = '#64748B';
+            if (b.fuerza > 1e-8) col = '#1D4ED8';       // Azul = Tracción
+            else if (b.fuerza < -1e-8) col = '#EA580C'; // Naranja = Compresión
+
+            ctx.save();
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 4.6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            ctx.restore();
+        });
+
+        // 2. Dibujar apoyos
+        m.apoyos.forEach(ap => {
+            const n = m.mapNodos[ap.nodo];
+            dibujarSimboloApoyo2D(ctx, toX(n.x), toY(n.y), ap, n, m.centroide);
+        });
+
+        // 3. Dibujar nodos limpios (sin nombres encima para no tapar los valores)
+        m.nodos.forEach(n => {
+            const px = toX(n.x), py = toY(n.y);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#2B0D44';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        });
+
+        // 4. Dibujar en el centro de cada barra ÚNICAMENTE el valor de la fuerza calculada
+        if (res && res.valido) {
+            listaB.forEach(b => {
+                const n1 = m.mapNodos[b.n1], n2 = m.mapNodos[b.n2];
+                const mx = (toX(n1.x) + toX(n2.x)) / 2;
+                const my = (toY(n1.y) + toY(n2.y)) / 2;
+
+                let borderColor = '#64748B';
+                let textColor = '#334155';
+                if (b.fuerza > 1e-8) {
+                    borderColor = '#1D4ED8';
+                    textColor = '#1E3A8A';
+                } else if (b.fuerza < -1e-8) {
+                    borderColor = '#EA580C';
+                    textColor = '#9A3412';
+                }
+
+                const mag = Math.abs(b.fuerza).toFixed(3);
+                const textoFuerza = mostrarUnidadEnMapa3 ? `${mag} ${m.uFuerza}` : mag;
+                dibujarPillTexto2D(ctx, textoFuerza, mx, my, borderColor, textColor, 10.5);
+            });
+        }
     }
 
     function dibujarDCLNodo(canvas, an) {
         const ctx = canvas.getContext('2d');
         const dpr = window.devicePixelRatio || 2;
         const rect = canvas.getBoundingClientRect();
-        const W = rect.width || 340;
-        const H = 185;
+        const W = rect.width || 360;
+        const H = 205;
         canvas.width = W * dpr;
         canvas.height = H * dpr;
         ctx.scale(dpr, dpr);
@@ -1608,7 +2175,7 @@
         ctx.fillText('+X', W - 20, cy - 5);
         ctx.fillText('+Y', cx + 6, 22);
 
-        const radio = 44;
+        const radio = 48;
         an.vectoresDCL.forEach((v, idx) => {
             const norm = Math.hypot(v.ux, v.uy) || 1;
             const dx = (v.ux / norm) * radio;
@@ -1647,8 +2214,8 @@
         const ctx = canvas.getContext('2d');
         const dpr = window.devicePixelRatio || 2;
         const rect = canvas.getBoundingClientRect();
-        const W = rect.width || 700;
-        const H = 240;
+        const W = rect.width || 850;
+        const H = 360;
         canvas.width = W * dpr;
         canvas.height = H * dpr;
         ctx.scale(dpr, dpr);
@@ -1658,10 +2225,10 @@
         const ys = m.nodos.map(n => n.y);
         const minX = Math.min(...xs), maxX = Math.max(...xs);
         const minY = Math.min(...ys), maxY = Math.max(...ys);
-        const spanX = Math.max(1, maxX - minX);
-        const spanY = Math.max(1, maxY - minY);
+        const spanX = Math.max(0.5, maxX - minX);
+        const spanY = Math.max(0.5, maxY - minY);
 
-        const pad = 48;
+        const pad = 65;
         const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
         const offX = (W - spanX * scale) / 2;
         const offY = (H - spanY * scale) / 2;
@@ -1677,11 +2244,11 @@
             ctx.save();
             if (esCortada) {
                 ctx.strokeStyle = '#DC2626';
-                ctx.lineWidth = 4;
-                ctx.setLineDash([6, 4]);
+                ctx.lineWidth = 4.5;
+                ctx.setLineDash([7, 4]);
             } else if (ambosEnLado) {
                 ctx.strokeStyle = '#4B1C71';
-                ctx.lineWidth = 3.5;
+                ctx.lineWidth = 3.8;
             } else {
                 ctx.strokeStyle = '#CBD5E1';
                 ctx.lineWidth = 2;
@@ -1692,25 +2259,23 @@
             ctx.stroke();
             ctx.restore();
 
-            ctx.fillStyle = esCortada ? '#B91C1C' : (ambosEnLado ? '#2B0D44' : '#94A3B8');
-            ctx.font = 'bold 10.5px Segoe UI';
-            ctx.textAlign = 'center';
-            ctx.fillText(b.id, (x1 + x2) / 2, (y1 + y2) / 2 - 5);
+            dibujarPillTexto2D(ctx, b.id, (x1 + x2) / 2, (y1 + y2) / 2, esCortada ? '#DC2626' : '#CBD5E1', esCortada ? '#B91C1C' : '#2B0D44');
         });
 
         m.nodos.forEach(n => {
             const activo = sec.setElegido.has(n.id);
             ctx.fillStyle = activo ? '#F37021' : '#E2E8F0';
             ctx.strokeStyle = activo ? '#2B0D44' : '#94A3B8';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.2;
             ctx.beginPath();
-            ctx.arc(toX(n.x), toY(n.y), 6, 0, Math.PI * 2);
+            ctx.arc(toX(n.x), toY(n.y), 6.5, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = activo ? '#2B0D44' : '#94A3B8';
-            ctx.font = 'bold 11px Segoe UI';
-            ctx.fillText(n.id, toX(n.x), toY(n.y) - 10);
+            ctx.font = 'bold 11.5px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText(n.id, toX(n.x), toY(n.y) - 11);
         });
     }
 
@@ -1733,7 +2298,7 @@
         if (modo2D === 'conectar') {
             let nodoClic = null;
             for (const n of m.nodos) {
-                if (Math.hypot(px - toX(n.x), py - toY(n.y)) <= 13) {
+                if (Math.hypot(px - toX(n.x), py - toY(n.y)) <= 14) {
                     nodoClic = n.id;
                     break;
                 }
@@ -1764,7 +2329,7 @@
             }
         } else if (modo2D === 'corte') {
             let barraClic = null;
-            let menorDist = 12;
+            let menorDist = 13;
             for (const b of m.barras) {
                 const n1 = m.mapNodos[b.n1], n2 = m.mapNodos[b.n2];
                 const d = distPuntoSegmento(px, py, toX(n1.x), toY(n1.y), toX(n2.x), toY(n2.y));
@@ -1792,14 +2357,15 @@
         }
     }
 
+    // MOTOR 3D CON REENCUADRE AUTOMÁTICO
     function init3D() {
         const cont = document.getElementById('container3D');
-        const W = cont.clientWidth || 540;
-        const H = cont.clientHeight || 357;
+        const W = Math.max(320, cont.clientWidth || 900);
+        const H = 520;
 
         scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 1000);
-        camera.position.set(0, 2.5, 8.5);
+        camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 2000);
+        camera.position.set(0, 2.2, 10);
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setSize(W, H);
@@ -1808,20 +2374,31 @@
 
         controls = new THREE.OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
-        controls.dampingFactor = 0.07;
+        controls.dampingFactor = 0.08;
+        controls.screenSpacePanning = true;
 
-        scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+        scene.add(new THREE.AmbientLight(0xffffff, 0.82));
         const d1 = new THREE.DirectionalLight(0xffffff, 0.85);
-        d1.position.set(6, 12, 8);
+        d1.position.set(8, 15, 12);
         scene.add(d1);
 
-        const grid = new THREE.GridHelper(14, 14, 0x9b7bb8, 0xd6bfeb);
-        grid.position.y = -2.2;
-        scene.add(grid);
+        gridHelper = new THREE.GridHelper(20, 20, 0x9b7bb8, 0xd6bfeb);
+        gridHelper.position.y = -2.2;
+        scene.add(gridHelper);
 
         trussGroup = new THREE.Group();
         scene.add(trussGroup);
         is3DReady = true;
+
+        const ro = new ResizeObserver(() => {
+            if (!renderer || !camera) return;
+            const nw = Math.max(320, cont.clientWidth);
+            const nh = 520;
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+        });
+        ro.observe(cont);
 
         function animate() {
             requestAnimationFrame(animate);
@@ -1831,18 +2408,38 @@
         animate();
     }
 
-    function resetCamara3D() {
-        if (!camera || !controls) return;
-        camera.position.set(0, 2.5, 8.5);
-        controls.target.set(0, 0, 0);
-        controls.update();
-    }
+    function encuadrarCamara3D(modo = 'frontal') {
+        if (!camera || !controls || !trussGroup) return;
 
-    function vistaFrontal3D() {
-        if (!camera || !controls) return;
-        camera.position.set(0, 0, 9.2);
-        controls.target.set(0, 0, 0);
+        const box = new THREE.Box3().setFromObject(trussGroup);
+        if (box.isEmpty()) {
+            camera.position.set(0, 0, 10);
+            controls.target.set(0, 0, 0);
+            controls.update();
+            return;
+        }
+
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+
+        const fovRad = (camera.fov * Math.PI) / 180;
+        const aspect = camera.aspect || 1.6;
+        const distVertical = (size.y * 0.65) / Math.tan(fovRad / 2);
+        const distHorizontal = (size.x * 0.65) / (Math.tan(fovRad / 2) * aspect);
+        const dist = Math.max(distVertical, distHorizontal, 5.5) * 1.18;
+
+        controls.target.copy(center);
+        if (modo === 'isometrica') {
+            camera.position.set(center.x + dist * 0.35, center.y + dist * 0.28, center.z + dist * 0.92);
+        } else {
+            camera.position.set(center.x, center.y, center.z + dist);
+        }
+        camera.lookAt(center);
         controls.update();
+
+        if (gridHelper) {
+            gridHelper.position.set(center.x, box.min.y - 0.15, 0);
+        }
     }
 
     function crearApoyo3D(ap, posV3, n, centroide) {
@@ -1896,10 +2493,14 @@
 
         const xs = m.nodos.map(n => n.x);
         const ys = m.nodos.map(n => n.y);
-        const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-        const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-        const maxDim = Math.max(1, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
-        const sc = 5.5 / maxDim;
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const spanX = Math.max(1, maxX - minX);
+        const spanY = Math.max(1, maxY - minY);
+        const maxDim = Math.max(spanX, spanY);
+        const sc = 8.5 / maxDim;
         const toV3 = (n) => new THREE.Vector3((n.x - cx) * sc, (n.y - cy) * sc, 0);
 
         m.nodos.forEach(n => {
@@ -1914,9 +2515,9 @@
             if (Math.abs(n.fy) > 1e-9) {
                 const fGroup = new THREE.Group();
                 const matF = new THREE.MeshStandardMaterial({ color: 0xDC2626 });
-                const cil = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 12), matF);
-                cil.position.y = 0.45;
-                const cono = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.20, 14), matF);
+                const cil = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.58, 12), matF);
+                cil.position.y = 0.46;
+                const cono = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.21, 14), matF);
                 cono.rotation.x = Math.PI;
                 cono.position.y = 0.16;
                 fGroup.add(cil, cono);
@@ -1942,13 +2543,15 @@
             else if (b.fuerza < -1e-8) col = 0xF37021;
 
             const cyl = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.065, 0.065, len, 16),
+                new THREE.CylinderGeometry(0.068, 0.068, len, 16),
                 new THREE.MeshStandardMaterial({ color: col, metalness: 0.35, roughness: 0.35 })
             );
             cyl.position.copy(v1).add(v2).multiplyScalar(0.5);
             cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
             trussGroup.add(cyl);
         });
+
+        encuadrarCamara3D('frontal');
     }
 
     function limpiarResultados() {
@@ -1967,6 +2570,7 @@
 
         dibujar2D(m, res);
         renderizar3D(m, res);
+        dibujarGraficaFuerzas2D(m, res);
 
         const aviso = document.getElementById('avisoEstado');
 
@@ -2037,7 +2641,7 @@
                             <tr>
                                 <td><strong>${b.id}</strong></td>
                                 <td>${b.n1} — ${b.n2}</td>
-                                <td>${b.dx.toFixed(2)} / ${b.dy.toFixed(2)}</td>
+                                <td>${b.dx.toFixed(3)} / ${b.dy.toFixed(3)}</td>
                                 <td>${b.L.toFixed(4)}</td>
                                 <td>${b.cx.toFixed(3)} / ${b.cy.toFixed(3)}</td>
                                 <td><strong>${Math.abs(b.fuerza).toFixed(4)} ${m.uFuerza}</strong></td>
@@ -2056,7 +2660,7 @@
         document.getElementById('contenedorNudos').innerHTML = nodosMostrar.map(an => {
             const listaF = an.detalleBarras.map(db => {
                 const signo = db.fuerza > 1e-8 ? 'Tracción (sale del nudo)' : (db.fuerza < -1e-8 ? 'Compresión (entra al nudo)' : 'Fuerza Cero');
-                return `<li><b>F_${db.id}</b> (${an.nodo.id}→${db.nOtro}, L=${db.L.toFixed(2)}${m.uLong}, θ=${db.angDeg.toFixed(2)}°): <b>${Math.abs(db.fuerza).toFixed(4)} ${m.uFuerza}</b> — ${signo}</li>`;
+                return `<li><b>F_${db.id}</b> (${an.nodo.id}→${db.nOtro}, L=${db.L.toFixed(3)}${m.uLong}, θ=${db.angDeg.toFixed(2)}°): <b>${Math.abs(db.fuerza).toFixed(4)} ${m.uFuerza}</b> — ${signo}</li>`;
             }).join('');
 
             return `
@@ -2123,7 +2727,14 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         document.getElementById('canvas2D').addEventListener('click', manejarClic2D);
-        actualizarSelectores(['', '', ''], true);
+        window.addEventListener('resize', () => {
+            if (ultimoModelo) {
+                dibujar2D(ultimoModelo, ultimoResultado);
+                dibujarGraficaFuerzas2D(ultimoModelo, ultimoResultado);
+            }
+        });
+        cargarHistorialDesdeStorage();
+        cargarEjemplo();
     });
 </script>
 </body>
